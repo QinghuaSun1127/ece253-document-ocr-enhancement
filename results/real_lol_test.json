@@ -1,0 +1,71 @@
+{
+ "n_pairs": 115,
+ "all_heldout": {
+  "psnr": {
+   "CLAHE": 23.7159,
+   "CLAHE + NLM": 24.6118,
+   "LIME": 25.7044,
+   "LIME + NLM": 27.7605,
+   "LIME + gain-aware (ours)": 27.8238,
+   "NLM before LIME": 27.0827,
+   "None": 25.5551
+  },
+  "ssim": {
+   "CLAHE": 0.6479,
+   "CLAHE + NLM": 0.8453,
+   "LIME": 0.6248,
+   "LIME + NLM": 0.8768,
+   "LIME + gain-aware (ours)": 0.8796,
+   "NLM before LIME": 0.8387,
+   "None": 0.6927
+  },
+  "time": {
+   "CLAHE": 0.028,
+   "CLAHE + NLM": 0.5038,
+   "LIME": 0.0636,
+   "LIME + NLM": 0.3118,
+   "LIME + gain-aware (ours)": 0.9225,
+   "NLM before LIME": 0.3528,
+   "None": 0.0051
+  }
+ },
+ "official_eval15": {
+  "psnr": {
+   "CLAHE": 25.0097,
+   "CLAHE + NLM": 25.5358,
+   "LIME": 26.8148,
+   "LIME + NLM": 28.1014,
+   "LIME + gain-aware (ours)": 28.2224,
+   "NLM before LIME": 27.1862,
+   "None": 26.5069
+  },
+  "ssim": {
+   "CLAHE": 0.7325,
+   "CLAHE + NLM": 0.8688,
+   "LIME": 0.7106,
+   "LIME + NLM": 0.8842,
+   "LIME + gain-aware (ours)": 0.8864,
+   "NLM before LIME": 0.8597,
+   "None": 0.7625
+  }
+ },
+ "bootstrap_ours_minus_uniform": {
+  "ssim": [
+   0.0028583302634339683,
+   0.00206303661640959,
+   0.0037203270163726288
+  ],
+  "psnr": [
+   0.06321785539133112,
+   0.05048592960425983,
+   0.0763218817404894
+  ]
+ },
+ "bootstrap_uniform_minus_no_denoise": {
+  "ssim": [
+   0.2519929079228169,
+   0.23188421572825516,
+   0.2730282189984195
+  ]
+ }
+}

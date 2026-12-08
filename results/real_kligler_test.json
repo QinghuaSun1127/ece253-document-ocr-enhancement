@@ -1,0 +1,72 @@
+{
+ "n_photos": 156,
+ "n_docs": 12,
+ "n_ocr_photos": 75,
+ "n_ocr_docs": 6,
+ "table": {
+  "cer": {
+   "No correction": 65.355,
+   "S1 + text-scale (ours)": 36.487,
+   "S1 closing": 37.402,
+   "S2 + text-scale (ours)": 48.395,
+   "S2 percentile": 39.277,
+   "Sauvola": 40.763
+  },
+  "ssim": {
+   "No correction": 0.874,
+   "S1 + text-scale (ours)": 0.915,
+   "S1 closing": 0.925,
+   "S2 + text-scale (ours)": 0.908,
+   "S2 percentile": 0.915,
+   "Sauvola": NaN
+  },
+  "psnr": {
+   "No correction": 21.101,
+   "S1 + text-scale (ours)": 28.197,
+   "S1 closing": 29.525,
+   "S2 + text-scale (ours)": 26.682,
+   "S2 percentile": 27.474,
+   "Sauvola": NaN
+  },
+  "time": {
+   "No correction": 0.065,
+   "S1 + text-scale (ours)": 1.04,
+   "S1 closing": 1.061,
+   "S2 + text-scale (ours)": 0.616,
+   "S2 percentile": 0.568,
+   "Sauvola": 0.63
+  }
+ },
+ "bootstrap_over_documents": {
+  "cer: S1 closing minus ours": [
+   1.299796419190474,
+   -1.6886516930127664,
+   4.115370630480276
+  ],
+  "ssim: S1 closing minus ours": [
+   0.00845313980574309,
+   0.0009118991085476112,
+   0.02130277443859575
+  ],
+  "psnr: S1 closing minus ours": [
+   1.0760171797755358,
+   0.23257050484439645,
+   2.032323121509997
+  ],
+  "cer: S2 percentile minus ours": [
+   -9.452223930289897,
+   -25.39506845995396,
+   -0.537352349044094
+  ],
+  "ssim: S2 percentile minus ours": [
+   0.005225474610870251,
+   0.0005772923898935809,
+   0.011153120544809192
+  ],
+  "psnr: S2 percentile minus ours": [
+   0.7623369254638673,
+   0.2761086464988338,
+   1.3965901443139928
+  ]
+ }
+}

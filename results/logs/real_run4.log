@@ -1,0 +1,17 @@
+﻿===== smartdoc_edge_tune
+pct 75.0 floor 8.0: P1 JI 0.197 P2 JI 0.000 wrong 0.753/0.005
+pct 75.0 floor 16.0: P1 JI 0.800 P2 JI 0.501 wrong 0.083/0.281
+pct 75.0 floor 32.0: P1 JI 0.769 P2 JI 0.561 wrong 0.063/0.263
+pct 85.0 floor 8.0: P1 JI 0.193 P2 JI 0.001 wrong 0.743/0.022
+pct 85.0 floor 16.0: P1 JI 0.796 P2 JI 0.501 wrong 0.078/0.291
+pct 85.0 floor 32.0: P1 JI 0.769 P2 JI 0.561 wrong 0.063/0.262
+pct 91.0 floor 8.0: P1 JI 0.257 P2 JI 0.004 wrong 0.659/0.054
+pct 91.0 floor 16.0: P1 JI 0.794 P2 JI 0.502 wrong 0.090/0.315
+pct 91.0 floor 32.0: P1 JI 0.769 P2 JI 0.560 wrong 0.077/0.260
+pct 95.0 floor 8.0: P1 JI 0.595 P2 JI 0.103 wrong 0.260/0.232
+pct 95.0 floor 16.0: P1 JI 0.794 P2 JI 0.509 wrong 0.095/0.315
+pct 95.0 floor 32.0: P1 JI 0.769 P2 JI 0.560 wrong 0.083/0.262
+pct 97.5 floor 8.0: P1 JI 0.774 P2 JI 0.515 wrong 0.102/0.320
+pct 97.5 floor 16.0: P1 JI 0.781 P2 JI 0.565 wrong 0.095/0.305
+pct 97.5 floor 32.0: P1 JI 0.762 P2 JI 0.564 wrong 0.081/0.270
+edge front-end chosen on dev videos (mean JI of P1 and P2): {'pct': 97.5, 'floor': 16.0} 0.6731

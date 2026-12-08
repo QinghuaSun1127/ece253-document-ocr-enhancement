@@ -1,0 +1,17 @@
+﻿===== tune_edge
+pct 75.0 floor 8.0: P1 6.2 P2 0.0
+pct 75.0 floor 16.0: P1 20.8 P2 6.2
+pct 75.0 floor 32.0: P1 57.6 P2 45.1
+pct 75.0 floor 64.0: P1 86.1 P2 92.4
+pct 75.0 floor 128.0: P1 88.2 P2 87.5
+pct 91.0 floor 8.0: P1 6.9 P2 0.0
+pct 91.0 floor 16.0: P1 20.8 P2 6.2
+pct 91.0 floor 32.0: P1 57.6 P2 45.1
+pct 91.0 floor 64.0: P1 86.1 P2 92.4
+pct 91.0 floor 128.0: P1 88.2 P2 87.5
+pct 97.5 floor 8.0: P1 59.7 P2 52.1
+pct 97.5 floor 16.0: P1 59.7 P2 52.1
+pct 97.5 floor 32.0: P1 66.0 P2 56.9
+pct 97.5 floor 64.0: P1 86.8 P2 91.0
+pct 97.5 floor 128.0: P1 88.2 P2 87.5
+edge front-end chosen on dev photos (mean success of P1 and P2): {'pct': 75.0, 'floor': 64.0} 0.8924

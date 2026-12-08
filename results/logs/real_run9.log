@@ -1,0 +1,502 @@
+﻿===== sdqa_tune
+light           L1    L2     L3     L4     L5    all
+method                                              
+S1|a|1        3.21  4.05   4.28   3.46   3.40   3.77
+S1|a|2        3.75  4.28   5.29   4.26   3.24   4.44
+S1|a|3        3.43  3.87   4.58   4.51   3.15   4.19
+S1|a|4        3.48  4.02   4.90   3.57   5.15   4.23
+S1|a|6        3.75  4.31   4.73   3.63  12.65   5.09
+S1|a|9        3.69  3.85   4.60   3.43  18.22   5.54
+S1|w|131      3.31  3.99   4.57   4.33  17.41   5.71
+S1|w|15       3.57  4.07   5.48   4.42   3.51   4.54
+S1|w|25       3.73  4.17   4.61   5.49   6.20   4.93
+S1|w|41       3.47  6.18   4.83   3.43   3.54   4.22
+S1|w|61       3.62  4.04   4.68   3.57   5.00   4.16
+S1|w|91       3.42  3.88   4.76   3.59  12.79   5.02
+S2|a|1        3.59  3.85   4.27   3.35   5.35   3.96
+S2|a|14       3.82  3.95   4.44   5.04  25.73   6.88
+S2|a|2        3.64  3.87   4.73   3.53   5.77   4.23
+S2|a|4        3.81  3.88   4.52   4.35   7.88   4.69
+S2|a|6        3.81  3.60   4.54   3.72  12.07   4.92
+S2|a|9        3.77  3.61   4.54   3.87  16.04   5.40
+S2|w|128      3.80  3.88   4.56   3.73  17.03   5.51
+S2|w|16       3.53  3.99   4.12   3.51   5.43   3.98
+S2|w|256      3.77  3.89   4.50   5.34  29.83   7.45
+S2|w|32       3.65  3.90   4.74   3.60   5.75   4.26
+S2|w|64       3.79  3.98   4.92   4.08   7.49   4.70
+none          4.07  3.32  62.67  43.87  32.85  39.99
+sauvola|w|15  6.82  4.32   6.19   6.32   4.13   5.87
+sauvola|w|25  4.52  4.44   6.35   6.10   3.94   5.58
+sauvola|w|41  4.30  4.74   6.26   4.18   4.01   4.93
+sauvola|w|61  4.47  4.77   7.25   4.32   3.86   5.31
+dev photos: 180 page found by fusion: 1.0
+chosen on dev (by CER): {'S1_w': 61.0, 'S1_alpha': 1.0, 'S2_w': 16.0, 'S2_alpha': 1.0, 'sauvola_w': 41.0}
+===== sdqa_test
+{
+ "n_photos": 400,
+ "n_docs": 10,
+ "photos_per_light": {
+  "L1": 20,
+  "L2": 120,
+  "L3": 120,
+  "L4": 120,
+  "L5": 20
+ },
+ "cer_by_light": {
+  "No processing": {
+   "L1": 16.954,
+   "L2": 29.314,
+   "L3": 37.933,
+   "L4": 32.757,
+   "L5": 16.961,
+   "all": 31.697,
+   "median": 21.961,
+   "time": 0.033
+  },
+  "P1 rectify": {
+   "L1": 6.341,
+   "L2": 6.966,
+   "L3": 87.6,
+   "L4": 40.263,
+   "L5": 31.503,
+   "all": 42.341,
+   "median": 10.208,
+   "time": 0.106
+  },
+  "P2 rectify": {
+   "L1": 9.234,
+   "L2": 8.402,
+   "L3": 55.904,
+   "L4": 32.308,
+   "L5": 20.603,
+   "all": 30.476,
+   "median": 10.95,
+   "time": 0.099
+  },
+  "Fusion rectify": {
+   "L1": 6.309,
+   "L2": 6.976,
+   "L3": 59.779,
+   "L4": 40.264,
+   "L5": 28.957,
+   "all": 33.869,
+   "median": 9.688,
+   "time": 0.195
+  },
+  "Shadow only (S1, no rectify)": {
+   "L1": 32.502,
+   "L2": 35.073,
+   "L3": 28.246,
+   "L4": 38.774,
+   "L5": 26.218,
+   "all": 33.564,
+   "median": 23.144,
+   "time": 0.45
+  },
+  "Fusion + Sauvola": {
+   "L1": 6.299,
+   "L2": 6.654,
+   "L3": 4.635,
+   "L4": 7.849,
+   "L5": 6.648,
+   "all": 6.389,
+   "median": 1.228,
+   "time": 0.48
+  },
+  "Fusion + S1": {
+   "L1": 5.796,
+   "L2": 5.968,
+   "L3": 3.582,
+   "L4": 7.397,
+   "L5": 7.839,
+   "all": 5.766,
+   "median": 1.105,
+   "time": 0.351
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "L1": 6.265,
+   "L2": 6.257,
+   "L3": 3.994,
+   "L4": 7.662,
+   "L5": 6.459,
+   "all": 6.01,
+   "median": 0.951,
+   "time": 0.297
+  },
+  "Fusion + S2": {
+   "L1": 6.304,
+   "L2": 6.291,
+   "L3": 3.683,
+   "L4": 7.382,
+   "L5": 6.309,
+   "all": 5.837,
+   "median": 1.005,
+   "time": 2.993
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "L1": 6.474,
+   "L2": 6.391,
+   "L3": 3.767,
+   "L4": 6.913,
+   "L5": 5.847,
+   "all": 5.737,
+   "median": 0.74,
+   "time": 3.31
+  },
+  "P1 + S1": {
+   "L1": 5.7,
+   "L2": 5.962,
+   "L3": 55.477,
+   "L4": 7.43,
+   "L5": 10.069,
+   "all": 21.449,
+   "median": 3.027,
+   "time": 0.265
+  },
+  "P2 + S1": {
+   "L1": 9.313,
+   "L2": 7.593,
+   "L3": 6.243,
+   "L4": 10.842,
+   "L5": 24.932,
+   "all": 9.115,
+   "median": 1.201,
+   "time": 0.267
+  },
+  "Fusion + LIME+NLM": {
+   "L1": 5.981,
+   "L2": 5.617,
+   "L3": 39.805,
+   "L4": 20.979,
+   "L5": 26.293,
+   "all": 21.534,
+   "median": 2.748,
+   "time": 0.501
+  },
+  "Fusion + LIME+NLM > S1": {
+   "L1": 5.85,
+   "L2": 5.902,
+   "L3": 3.492,
+   "L4": 7.425,
+   "L5": 7.984,
+   "all": 5.737,
+   "median": 0.972,
+   "time": 0.706
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "L1": 5.817,
+   "L2": 5.796,
+   "L3": 3.643,
+   "L4": 7.332,
+   "L5": 7.661,
+   "all": 5.705,
+   "median": 0.951,
+   "time": 0.532
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "L1": 6.311,
+   "L2": 6.284,
+   "L3": 4.212,
+   "L4": 7.628,
+   "L5": 6.839,
+   "all": 6.095,
+   "median": 1.133,
+   "time": 0.716
+  }
+ },
+ "cer_by_view": {
+  "No processing": {
+   "frontal": 19.561,
+   "tilted": 39.788
+  },
+  "P1 rectify": {
+   "frontal": 39.079,
+   "tilted": 44.515
+  },
+  "P2 rectify": {
+   "frontal": 28.866,
+   "tilted": 31.549
+  },
+  "Fusion rectify": {
+   "frontal": 30.751,
+   "tilted": 35.947
+  },
+  "Shadow only (S1, no rectify)": {
+   "frontal": 23.604,
+   "tilted": 40.204
+  },
+  "Fusion + Sauvola": {
+   "frontal": 5.943,
+   "tilted": 6.686
+  },
+  "Fusion + S1": {
+   "frontal": 5.555,
+   "tilted": 5.906
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "frontal": 5.669,
+   "tilted": 6.237
+  },
+  "Fusion + S2": {
+   "frontal": 5.67,
+   "tilted": 5.949
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "frontal": 5.553,
+   "tilted": 5.86
+  },
+  "P1 + S1": {
+   "frontal": 20.488,
+   "tilted": 22.09
+  },
+  "P2 + S1": {
+   "frontal": 11.019,
+   "tilted": 7.847
+  },
+  "Fusion + LIME+NLM": {
+   "frontal": 19.552,
+   "tilted": 22.856
+  },
+  "Fusion + LIME+NLM > S1": {
+   "frontal": 5.554,
+   "tilted": 5.86
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "frontal": 5.519,
+   "tilted": 5.829
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "frontal": 5.763,
+   "tilted": 6.316
+  }
+ },
+ "cer_by_group": {
+  "No processing": {
+   "modern": 34.283,
+   "old": 29.111
+  },
+  "P1 rectify": {
+   "modern": 32.104,
+   "old": 52.578
+  },
+  "P2 rectify": {
+   "modern": 20.352,
+   "old": 40.6
+  },
+  "Fusion rectify": {
+   "modern": 22.101,
+   "old": 45.637
+  },
+  "Shadow only (S1, no rectify)": {
+   "modern": 30.384,
+   "old": 36.744
+  },
+  "Fusion + Sauvola": {
+   "modern": 0.858,
+   "old": 11.919
+  },
+  "Fusion + S1": {
+   "modern": 0.469,
+   "old": 11.063
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "modern": 0.463,
+   "old": 11.557
+  },
+  "Fusion + S2": {
+   "modern": 0.418,
+   "old": 11.256
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "modern": 0.428,
+   "old": 11.047
+  },
+  "P1 + S1": {
+   "modern": 21.144,
+   "old": 21.755
+  },
+  "P2 + S1": {
+   "modern": 1.077,
+   "old": 17.154
+  },
+  "Fusion + LIME+NLM": {
+   "modern": 11.697,
+   "old": 31.372
+  },
+  "Fusion + LIME+NLM > S1": {
+   "modern": 0.45,
+   "old": 11.024
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "modern": 0.444,
+   "old": 10.966
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "modern": 0.452,
+   "old": 11.737
+  }
+ },
+ "cer_by_phone": {
+  "No processing": {
+   "Nok": 16.302,
+   "Sam": 47.092
+  },
+  "P1 rectify": {
+   "Nok": 42.637,
+   "Sam": 42.045
+  },
+  "P2 rectify": {
+   "Nok": 25.945,
+   "Sam": 35.007
+  },
+  "Fusion rectify": {
+   "Nok": 34.952,
+   "Sam": 32.785
+  },
+  "Shadow only (S1, no rectify)": {
+   "Nok": 18.268,
+   "Sam": 48.861
+  },
+  "Fusion + Sauvola": {
+   "Nok": 4.389,
+   "Sam": 8.388
+  },
+  "Fusion + S1": {
+   "Nok": 3.574,
+   "Sam": 7.957
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "Nok": 4.047,
+   "Sam": 7.973
+  },
+  "Fusion + S2": {
+   "Nok": 3.926,
+   "Sam": 7.748
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "Nok": 3.889,
+   "Sam": 7.586
+  },
+  "P1 + S1": {
+   "Nok": 16.62,
+   "Sam": 26.278
+  },
+  "P2 + S1": {
+   "Nok": 6.752,
+   "Sam": 11.479
+  },
+  "Fusion + LIME+NLM": {
+   "Nok": 22.05,
+   "Sam": 21.019
+  },
+  "Fusion + LIME+NLM > S1": {
+   "Nok": 3.693,
+   "Sam": 7.782
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "Nok": 3.803,
+   "Sam": 7.607
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "Nok": 4.133,
+   "Sam": 8.056
+  }
+ },
+ "page_found_rate": {
+  "Fusion rectify": 1.0,
+  "P1 rectify": 1.0,
+  "P2 rectify": 0.965
+ },
+ "bootstrap_over_documents_cer": {
+  "[all] No processing minus Fusion rectify": [
+   -2.171976430757771,
+   -14.166460487575002,
+   9.804310944842015
+  ],
+  "[all] P1 rectify minus Fusion rectify": [
+   8.471874492876122,
+   4.930643514384116,
+   12.005543004537083
+  ],
+  "[all] P2 rectify minus Fusion rectify": [
+   -3.3930273390225123,
+   -8.168297863087101,
+   1.8091919119131181
+  ],
+  "[all] Fusion rectify minus Fusion + S1": [
+   28.103154021983347,
+   20.319480575996888,
+   37.38933706581886
+  ],
+  "[all] Fusion + S1 minus Fusion + S1 text-scale (ours)": [
+   -0.24406859074056833,
+   -1.0990926769895342,
+   0.287100110783509
+  ],
+  "[all] Fusion + S2 minus Fusion + S2 text-scale (ours)": [
+   0.0996147510607274,
+   -0.03809878098010395,
+   0.2783597593775324
+  ],
+  "[all] Fusion + Sauvola minus Fusion + S1": [
+   0.6227913970390333,
+   -0.10329694811959446,
+   1.3717370124409516
+  ],
+  "[all] Fusion + S1 minus Fusion + LIME+NLM > S1": [
+   0.028458440128875783,
+   -0.04961978876291061,
+   0.10831115734833076
+  ],
+  "[all] No processing minus Fusion + S1": [
+   25.93117759122557,
+   19.361578242382716,
+   33.262826348698994
+  ],
+  "[shadow L3-L5] No processing minus Fusion rectify": [
+   -14.470131989646603,
+   -30.866507705181277,
+   0.8166158508091372
+  ],
+  "[shadow L3-L5] P1 rectify minus Fusion rectify": [
+   13.035775260167606,
+   7.595191602430296,
+   18.465608451304533
+  ],
+  "[shadow L3-L5] P2 rectify minus Fusion rectify": [
+   -6.103187211795786,
+   -12.828886045734173,
+   0.5255695891436828
+  ],
+  "[shadow L3-L5] Fusion rectify minus Fusion + S1": [
+   42.73106925362257,
+   30.477012346767648,
+   57.1952253965329
+  ],
+  "[shadow L3-L5] Fusion + S1 minus Fusion + S1 text-scale (ours)": [
+   -0.20596585053221378,
+   -1.0248649971095911,
+   0.3308140011269932
+  ],
+  "[shadow L3-L5] Fusion + S2 minus Fusion + S2 text-scale (ours)": [
+   0.21276516849834337,
+   -0.012698282129865672,
+   0.5702962274364081
+  ],
+  "[shadow L3-L5] Fusion + Sauvola minus Fusion + S1": [
+   0.602727929383186,
+   -0.26806105942933645,
+   1.3802249522520191
+  ],
+  "[shadow L3-L5] Fusion + S1 minus Fusion + LIME+NLM > S1": [
+   0.01735321453725396,
+   -0.08577406458642377,
+   0.1483305942575516
+  ],
+  "[shadow L3-L5] No processing minus Fusion + S1": [
+   28.26093726397597,
+   21.950517525037988,
+   35.32968726925493
+  ]
+ }
+}

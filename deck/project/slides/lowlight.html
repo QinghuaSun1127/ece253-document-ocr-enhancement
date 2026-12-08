@@ -1,0 +1,30 @@
+<section id="lowlight" data-transition="fade">
+<p class="eyebrow">ARTIFACT 3 · LOW LIGHT</p>
+<h2>Denoising restores the image; OCR barely recovers</h2>
+<p class="owner">Wenqi</p>
+<div class="cols">
+<div class="col" style="width:940px;">
+<p class="t" style="font-size:26px;"><b>L1</b>: CLAHE on luminance. <b>L2</b>: LIME illumination map. Both amplify noise, so Non-Local Means follows. <span class="ours-tag">Ours</span>: NLM strength grows with the local gain.</p>
+<table style="white-space:nowrap;">
+<tr><th style="text-align:left;">Method</th><th style="text-align:right;">LOL SSIM</th><th style="text-align:right;">PSNR dB</th><th style="text-align:right;">MIDV CER</th><th style="text-align:right;">Time s</th></tr>
+<tr><td>No processing</td><td style="text-align:right;">0.693</td><td style="text-align:right;">25.6</td><td style="text-align:right;">79.4</td><td style="text-align:right;">–</td></tr>
+<tr><td>L1 CLAHE</td><td style="text-align:right;">0.648</td><td style="text-align:right;">23.7</td><td style="text-align:right;">75.9</td><td style="text-align:right;">0.03</td></tr>
+<tr><td>L2 LIME</td><td style="text-align:right;">0.625</td><td style="text-align:right;">25.7</td><td style="text-align:right;">73.6</td><td style="text-align:right;">0.06</td></tr>
+<tr><td>CLAHE + NLM</td><td style="text-align:right;">0.845</td><td style="text-align:right;">24.6</td><td style="text-align:right;">75.1</td><td style="text-align:right;">0.50</td></tr>
+<tr><td>LIME + NLM</td><td style="text-align:right;">0.877</td><td style="text-align:right;">27.8</td><td style="text-align:right;">72.6</td><td style="text-align:right;">0.31</td></tr>
+<tr style="background:#FDEEE5;"><td>Gain-aware NLM (ours)</td><td style="text-align:right;">0.880</td><td style="text-align:right;">27.8</td><td style="text-align:right;">72.5</td><td style="text-align:right;">0.92</td></tr>
+</table>
+<p class="note">LOL: 115 real low and normal-light pairs. MIDV-2019: 237 ID-card frames, median gray level 8 of 255; field CER in % with the true corners.</p>
+</div>
+<div class="col" style="width:668px;">
+<img class="fig" src="/_blob/1c1845d41fa2d3f747e4e7eecd13e06c" alt="A real low-light photo, the result of LIME alone with visible noise, LIME with Non-Local Means, and the normal-light reference" style="width:668px; height:223px; object-fit:contain;">
+<div class="pts" style="gap:12px;">
+<p class="t"><b>Brightening alone lowers SSIM</b> (0.69 → 0.63) because it amplifies noise. With NLM it reaches 0.88.</p>
+<p class="t"><b>Gain-aware NLM: +0.003 SSIM</b> (95% CI 0.002 to 0.004) at 3 times the runtime, and no OCR gain.</p>
+<p class="t"><b>Real dark frames stay hard:</b> CER 79.4% → 72.6%, against 38% for the same cards in normal light. Our simulated noise had predicted 100% → 4%.</p>
+</div>
+</div>
+</div>
+<p class="foot">Held-out pairs and documents · PSNR and SSIM after a global affine intensity fit</p><p class="pageno">6</p>
+<aside>[4:20–5:35, Wenqi] In low light the camera raises its gain, so the photo is dark and noisy. CLAHE and LIME both brighten the image, but they amplify the noise as well: on the LOL pairs, SSIM after LIME alone is lower than with no processing. Adding Non-Local Means after brightening raises SSIM from 0.63 to 0.88. Our adaptation denoises more strongly where the gain is larger. It adds 0.003 to SSIM: statistically significant, but too small to matter, at three times the runtime. For OCR we used MIDV-2019, identity cards filmed in very low light. The best method lowers the field error only from 79 to 73 percent, while the same cards in normal light read at 38. Most of the text is lost at capture. Our earlier simulation went from 100 percent to 4, so simulated noise was far too optimistic. That is why real data mattered.</aside>
+</section>

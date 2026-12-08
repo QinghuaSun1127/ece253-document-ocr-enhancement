@@ -1,0 +1,27 @@
+<section id="objective" data-transition="fade">
+<p class="eyebrow">OBJECTIVE AND ARTIFACTS</p>
+<h2>Reliable OCR from a phone photo of a document</h2>
+<p class="owner">Wenqi</p>
+<div class="flow">
+<div class="step"><p class="s1">Phone photo</p><p class="s2">shadow, tilt, dark</p></div>
+<x-shape kind="arrow-right" style="background:#9FB0C8; width:36px; height:18px;"></x-shape>
+<div class="step hl"><p class="s1">Detect page</p><p class="s2">P1, P2, fusion</p></div>
+<x-shape kind="arrow-right" style="background:#9FB0C8; width:36px; height:18px;"></x-shape>
+<div class="step"><p class="s1">Rectify</p><p class="s2">one homography</p></div>
+<x-shape kind="arrow-right" style="background:#9FB0C8; width:36px; height:18px;"></x-shape>
+<div class="step hl"><p class="s1">Low light</p><p class="s2">brighten, denoise</p></div>
+<x-shape kind="arrow-right" style="background:#9FB0C8; width:36px; height:18px;"></x-shape>
+<div class="step hl"><p class="s1">Shadow</p><p class="s2">divide by background</p></div>
+<x-shape kind="arrow-right" style="background:#9FB0C8; width:36px; height:18px;"></x-shape>
+<div class="step"><p class="s1">Fixed OCR</p><p class="s2">Tesseract 5.4</p></div>
+</div>
+<p class="note" style="margin-top:18px;">Orange boxes are the three artifacts we study. Each has two baselines and one adaptation of ours.</p>
+<div class="metrics">
+<div class="card"><h3>CER</h3><p class="cap">Primary metric</p><p class="t">(sub + del + ins) / N against the true text, one fixed OCR setting for every method</p></div>
+<div class="card"><h3>Jaccard index</h3><p class="cap">Geometry</p><p class="t">Overlap of the detected and the true page, measured in the page plane. 1 is perfect; no detection counts as 0</p></div>
+<div class="card"><h3>PSNR, SSIM</h3><p class="cap">Image quality</p><p class="t">Against a shadow-free or normal-light photo of the same scene, after a global affine intensity fit</p></div>
+<div class="card"><h3>Runtime</h3><p class="cap">Cost</p><p class="t">Preprocessing seconds per photo on one desktop CPU core</p></div>
+</div>
+<p class="foot">Document Image Enhancement for Smartphone OCR</p><p class="pageno">2</p>
+<aside>[0:20–1:05, Wenqi] The system takes a phone photo, finds the page, warps it flat, then enhances it before a fixed Tesseract OCR. We study three artifacts. Shadows lower local contrast. An oblique view shrinks and shears the text. Low light makes the photo dark and noisy. For each one we compare two baseline methods and one adaptation of our own. The main metric is character error rate against the true text. For page detection we use the Jaccard index between the detected and the true page. We also report PSNR, SSIM and runtime.</aside>
+</section>

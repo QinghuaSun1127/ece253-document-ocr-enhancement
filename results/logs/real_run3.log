@@ -1,0 +1,251 @@
+﻿===== smartdoc_tune
+dev frames 859; candidates per frame 4.2; oracle mean JI 0.645; oracle JI>=0.9 0.617
+fusion weights chosen on dev videos: {'w_mean': 1.0, 'w_min': 0.0, 'w_area': 0.0, 'w_stab': 0.0, 'tau': 0.7, 'dev_mean_ji': 0.6342758774687997, 'dev_wrong': 0.013969732246798603}
+===== smartdoc_test
+{
+ "n_frames": 1902,
+ "n_videos": 90,
+ "n_docs": 18,
+ "overall": {
+  "Fusion (ours)": {
+   "ji": 0.6514,
+   "ji90": 0.6341,
+   "found": 0.6546,
+   "wrong": 0.0284,
+   "none": 0.3065,
+   "time": 0.1062
+  },
+  "Fusion - area term": {
+   "ji": 0.6514,
+   "ji90": 0.6341,
+   "found": 0.6546,
+   "wrong": 0.0284,
+   "none": 0.3065,
+   "time": 0.1057
+  },
+  "Fusion - mean term": {
+   "ji": 0.6459,
+   "ji90": 0.6215,
+   "found": 0.6456,
+   "wrong": 0.1188,
+   "none": 0.2245,
+   "time": 0.1062
+  },
+  "Fusion - min term": {
+   "ji": 0.6514,
+   "ji90": 0.6341,
+   "found": 0.6546,
+   "wrong": 0.0284,
+   "none": 0.3065,
+   "time": 0.1045
+  },
+  "Fusion - second view": {
+   "ji": 0.2139,
+   "ji90": 0.2135,
+   "found": 0.2135,
+   "wrong": 0.0221,
+   "none": 0.7639,
+   "time": 0.065
+  },
+  "Fusion - stability term": {
+   "ji": 0.6514,
+   "ji90": 0.6341,
+   "found": 0.6546,
+   "wrong": 0.0284,
+   "none": 0.3065,
+   "time": 0.1058
+  },
+  "P1 contour": {
+   "ji": 0.2143,
+   "ji90": 0.2145,
+   "found": 0.2145,
+   "wrong": 0.0778,
+   "none": 0.7077,
+   "time": 0.0508
+  },
+  "P2 Hough": {
+   "ji": 0.2119,
+   "ji90": 0.205,
+   "found": 0.2056,
+   "wrong": 0.0636,
+   "none": 0.7271,
+   "time": 0.0538
+  }
+ },
+ "mean_ji_by_background": {
+  "Fusion (ours)": {
+   "background01": 0.9535,
+   "background02": 0.7495,
+   "background03": 0.9755,
+   "background04": 0.0138,
+   "background05": 0.0025
+  },
+  "Fusion - area term": {
+   "background01": 0.9535,
+   "background02": 0.7495,
+   "background03": 0.9755,
+   "background04": 0.0138,
+   "background05": 0.0025
+  },
+  "Fusion - mean term": {
+   "background01": 0.9557,
+   "background02": 0.7068,
+   "background03": 0.9772,
+   "background04": 0.0138,
+   "background05": 0.0401
+  },
+  "Fusion - min term": {
+   "background01": 0.9535,
+   "background02": 0.7495,
+   "background03": 0.9755,
+   "background04": 0.0138,
+   "background05": 0.0025
+  },
+  "Fusion - second view": {
+   "background01": 0.01,
+   "background02": 0.0,
+   "background03": 0.8884,
+   "background04": 0.0126,
+   "background05": 0.0
+  },
+  "Fusion - stability term": {
+   "background01": 0.9535,
+   "background02": 0.7495,
+   "background03": 0.9755,
+   "background04": 0.0138,
+   "background05": 0.0025
+  },
+  "P1 contour": {
+   "background01": 0.012,
+   "background02": 0.0,
+   "background03": 0.8884,
+   "background04": 0.0091,
+   "background05": 0.0055
+  },
+  "P2 Hough": {
+   "background01": 0.01,
+   "background02": 0.0,
+   "background03": 0.8688,
+   "background04": 0.0109,
+   "background05": 0.0284
+  }
+ },
+ "ji90_by_background": {
+  "Fusion (ours)": {
+   "background01": 0.964,
+   "background02": 0.6695,
+   "background03": 0.9844,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "Fusion - area term": {
+   "background01": 0.964,
+   "background02": 0.6695,
+   "background03": 0.9844,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "Fusion - mean term": {
+   "background01": 0.9682,
+   "background02": 0.6156,
+   "background03": 0.9821,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "Fusion - min term": {
+   "background01": 0.964,
+   "background02": 0.6695,
+   "background03": 0.9844,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "Fusion - second view": {
+   "background01": 0.0064,
+   "background02": 0.0,
+   "background03": 0.8996,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "Fusion - stability term": {
+   "background01": 0.964,
+   "background02": 0.6695,
+   "background03": 0.9844,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "P1 contour": {
+   "background01": 0.0106,
+   "background02": 0.0,
+   "background03": 0.8996,
+   "background04": 0.0,
+   "background05": 0.0
+  },
+  "P2 Hough": {
+   "background01": 0.0064,
+   "background02": 0.0,
+   "background03": 0.8638,
+   "background04": 0.0,
+   "background05": 0.0
+  }
+ },
+ "bootstrap_over_documents_mean_ji": {
+  "fusion minus P1 contour": [
+   0.43672598662268836,
+   0.4101619015932322,
+   0.4635866136739559
+  ],
+  "fusion minus P2 Hough": [
+   0.43911136658039124,
+   0.41139668835457677,
+   0.4673002481589724
+  ],
+  "fusion minus Fusion - min term": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fusion minus Fusion - stability term": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fusion minus Fusion - second view": [
+   0.4371759954788025,
+   0.4106248536903148,
+   0.46396068854092026
+  ]
+ }
+}
+===== sdqa_tune
+light           L1    L2     L3     L4     L5    all
+method                                              
+S1|a|1        3.35  4.06   4.48   3.70   3.70   3.96
+S1|a|2        3.66  4.24   4.58   3.76   3.52   4.05
+S1|a|3        3.32  4.36   4.73   3.76   3.45   4.06
+S1|a|4        3.54  4.35   4.64   3.69   5.40   4.25
+S1|a|6        3.76  4.17   4.69   3.86  12.61   5.13
+S1|a|9        3.67  4.21   4.71   3.54  18.03   5.63
+S1|w|131      3.64  4.41   4.68   4.52  17.59   5.92
+S1|w|15       3.60  3.98   4.48   4.21   3.68   4.15
+S1|w|25       3.70  4.09   3.96   4.77   3.47   4.16
+S1|w|41       3.40  4.09   4.86   3.72   3.73   4.10
+S1|w|61       3.67  4.26   4.67   3.67   5.22   4.24
+S1|w|91       3.36  4.20   4.62   3.64  12.72   5.01
+S2|a|1        3.72  3.85   3.71   3.57   5.33   3.86
+S2|a|14       3.74  3.88   4.39   4.44  25.85   6.66
+S2|a|2        3.66  3.77   4.50   3.65   5.64   4.17
+S2|a|4        3.85  3.94   4.34   4.67   7.85   4.74
+S2|a|6        3.82  3.88   4.35   3.78  12.37   4.94
+S2|a|9        3.74  3.87   4.39   4.11  16.01   5.46
+S2|w|128      3.74  3.87   4.43   3.99  17.64   5.61
+S2|w|16       3.48  4.09   3.81   3.59   5.42   3.91
+S2|w|256      3.70  3.86   5.00   5.62  29.55   7.66
+S2|w|32       3.68  3.73   4.59   3.71   5.62   4.21
+S2|w|64       3.88  3.98   4.42   4.23   7.42   4.58
+none          4.10  3.76  65.99  43.55  32.76  41.03
+sauvola|w|15  6.83  4.17   5.85   6.30   4.31   5.75
+sauvola|w|25  4.54  4.25   6.82   6.23   3.89   5.76
+sauvola|w|41  4.32  4.55   6.19   4.29   3.91   4.91
+sauvola|w|61  4.54  4.60   7.15   4.50   3.79   5.32
+dev photos: 180 page found by fusion: 1.0
+chosen on dev (by CER): {'S1_w': 41.0, 'S1_alpha': 1.0, 'S2_w': 16.0, 'S2_alpha': 1.0, 'sauvola_w': 41.0}

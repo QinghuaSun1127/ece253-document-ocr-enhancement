@@ -1,0 +1,21 @@
+<section id="combined" data-transition="fade">
+<p class="eyebrow">COMBINED ARTIFACTS · TILT + SHADOW IN REAL PHOTOS</p>
+<h2>Tilt and shadow together: 31.7% → 5.8% CER</h2>
+<p class="owner">Ziteng</p>
+<div class="cols">
+<div class="col" style="width:860px;">
+<img class="fig" src="/_blob/1acac11cd04941b7e5cd0133b4bad145" alt="Bar chart of CER on 400 held-out real photos: no processing 31.7, rectify only 33.9, shadow removal only 33.6, P1 rectify plus S1 21.4, P2 rectify plus S1 9.1, fusion rectify plus S1 5.8, fusion plus low light plus S1 5.7" style="width:860px; height:486px; object-fit:contain;">
+<p class="note">All three artifacts in one photo exist only in our simulated set (25° view, hard shadow, 20 lux): 65.8% → 4.8% CER. Removing the shadow before the low-light step gives 22.2%.</p>
+</div>
+<div class="col" style="width:748px;">
+<img class="fig" src="/_blob/f3234bd1986cb324208dbd1fdf0cf9f7" alt="A tilted phone photo of a page under a shadow, the rectified page, and the output after shadow removal" style="width:748px; height:337px; object-fit:contain;">
+<div class="pts" style="gap:12px;">
+<p class="t"><b>Neither step works alone:</b> rectify only 33.9%, shadow removal only 33.6%. Together 5.8%, with a median of 1.1%.</p>
+<p class="t"><b>The detector carries through:</b> with the same shadow step, P1 gives 21.4%, P2 9.1%, fusion 5.8%.</p>
+<p class="t"><b>The low-light step is safe to leave on:</b> in normal light it changes nothing (5.7%).</p>
+</div>
+</div>
+</div>
+<p class="foot">SmartDoc-QA · 400 held-out photos from 2 phones · automatic page detection</p><p class="pageno">7</p>
+<aside>[5:35–6:50, Ziteng] Now the artifacts together. SmartDoc-QA photos are tilted, and most are under a real shadow. With no processing the error is 32 percent. Rectification alone does not help, because the shadow remains: 34 percent. Shadow removal alone does not help either, because the page is still tilted: 34 percent. Together they give 5.8 percent, and the median photo is at 1.1 percent. The page detector matters all the way to the text. With the same shadow step, P1 ends at 21 percent, P2 at 9, and fusion at 5.8. Adding the low-light step to these normally lit photos changes nothing, so the full pipeline can always stay on. No public dataset has all three artifacts in one photo. For that case we only have our simulated captures: the error goes from 66 percent to under 5, and the order matters. Low light must come before shadow removal; the reverse order gives 22 percent.</aside>
+</section>

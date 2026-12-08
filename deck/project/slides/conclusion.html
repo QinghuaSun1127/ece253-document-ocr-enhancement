@@ -1,0 +1,17 @@
+<section id="conclusion" class="dark" data-transition="fade">
+<p class="eyebrow">CONCLUSION</p>
+<h2>One of three adaptations earned its place</h2>
+<p class="owner" style="color:#9FB0C8;">Qinghua</p>
+<div class="cols" style="gap:28px; margin-top:60px;">
+<div class="card" style="flex:1; background:#1D2D50; border-color:#33466E;"><p class="cap" style="color:#9FB0C8;">Shadow · text-scale window</p><p class="big" style="color:#F7F8FA;">No gain</p><p class="t" style="color:#C9D3E3;">Plain S1 closing already takes real shadows from 48.4% to 5.7% CER.</p></div>
+<div class="card" style="flex:1; background:#1D2D50; border-color:#F47230;"><p class="cap" style="color:#9FB0C8;">Perspective · candidate fusion</p><p class="big" style="color:#FFB48A;">Helps</p><p class="t" style="color:#C9D3E3;">Mean Jaccard 0.88 against 0.79 (P1); end-to-end CER 5.8% against 21.4%.</p></div>
+<div class="card" style="flex:1; background:#1D2D50; border-color:#33466E;"><p class="cap" style="color:#9FB0C8;">Low light · gain-aware NLM</p><p class="big" style="color:#F7F8FA;">Negligible</p><p class="t" style="color:#C9D3E3;">+0.003 SSIM at 3 times the runtime, and no OCR gain.</p></div>
+</div>
+<div class="pts" style="margin-top:60px; gap:26px;">
+<p class="t" style="color:#C9D3E3;"><b style="color:#F7F8FA;">Recommended pipeline:</b> fusion detection → LIME + NLM → S1 closing. Real tilted, shadowed photos: 31.7% → 5.7% CER in under a second.</p>
+<p class="t" style="color:#C9D3E3;"><b style="color:#F7F8FA;">Real data changed the answers:</b> simulated low light promised 100% → 4% CER; real dark frames gave 79% → 73%.</p>
+<p class="t" style="color:#C9D3E3;"><b style="color:#F7F8FA;">Limits:</b> cluttered desks defeat every detector; no real set has all three artifacts at once; one OCR engine, printed English.</p>
+</div>
+<p class="foot">Qinghua Sun · Ziteng Wang · Wenqi Ye</p><p class="pageno">8</p>
+<aside>[6:50–8:00, Qinghua] To conclude. We proposed three document-specific adaptations and tested each against its baselines on held-out real photos. One of the three earned its place. Candidate fusion finds more pages, makes fewer wrong warps, and that gain reaches the final text. The text-scale shadow window gave no gain, and the gain-aware denoiser a negligible one. We report both as negative results. The pipeline we recommend is fusion detection, then LIME with Non-Local Means, then closing-based shadow removal. On real tilted and shadowed photos it lowers the error from 32 percent to under 6, in under a second per photo. The second lesson is about data. Our simulation said low-light OCR was solved; real dark frames showed it is not. The limits: cluttered backgrounds still defeat every detector, and no public set has all three artifacts at once. Thank you. We are happy to take questions.</aside>
+</section>

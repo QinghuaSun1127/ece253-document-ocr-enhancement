@@ -1,0 +1,369 @@
+﻿===== tune_persp
+fusion weights: {'w_mean': 1.0, 'w_min': 0.0, 'w_area': 0.0, 'w_stab': 0.0, 'tau': 0.3, 'dev_ok': 134, 'dev_wrong': 10} of 144 dev photos
+===== tune_combined
+name
+Auto: rect only                          52.34
+Auto: rect>LL (no shadow step)           33.58
+Auto: rect>LL>shadow                      5.72
+Auto: rect>LL>shadow, baselines           5.49
+Auto: rect>LL>shadow, no denoise         42.59
+Auto: rect>shadow (no low-light step)    45.96
+Auto: rect>shadow>LL                     31.01
+GT: rect only                            52.88
+GT: rect>LL (no shadow step)             38.27
+GT: rect>LL>shadow                        5.82
+GT: rect>LL>shadow, baselines             5.28
+GT: rect>LL>shadow, no denoise           46.36
+GT: rect>shadow (no low-light step)      50.47
+GT: rect>shadow>LL                       32.81
+No processing                            68.44
+P1: rect>LL>shadow                       20.40
+P2: rect>LL>shadow                       14.06
+order chosen on dev: LL>shadow
+===== test
+{
+ "shadow_cer": {
+  "hard": {
+   "No correction": 49.956,
+   "S1 + text-scale (ours)": 0.56,
+   "S1 closing": 0.557,
+   "S2 + text-scale (ours)": 0.773,
+   "S2 percentile": 0.537,
+   "Sauvola": 0.73
+  },
+  "none": {
+   "No correction": 0.711,
+   "S1 + text-scale (ours)": 0.535,
+   "S1 closing": 0.33,
+   "S2 + text-scale (ours)": 0.567,
+   "S2 percentile": 0.796,
+   "Sauvola": 1.081
+  },
+  "soft": {
+   "No correction": 15.408,
+   "S1 + text-scale (ours)": 0.603,
+   "S1 closing": 0.568,
+   "S2 + text-scale (ours)": 0.524,
+   "S2 percentile": 0.708,
+   "Sauvola": 1.419
+  }
+ },
+ "shadow_time": {
+  "No correction": 0.015,
+  "S1 + text-scale (ours)": 0.066,
+  "S1 closing": 0.043,
+  "S2 + text-scale (ours)": 5.296,
+  "S2 percentile": 5.563,
+  "Sauvola": 0.131
+ },
+ "shadow_bootstrap": {
+  "S1 closing - ours, soft": [
+   -0.0350833592592841,
+   -0.12078113601803175,
+   0.016753568444638434
+  ],
+  "S1 closing - ours, hard": [
+   -0.002567234762785383,
+   -0.019627793024420703,
+   0.016050585473100388
+  ],
+  "S2 percentile - ours, soft": [
+   0.18413096520878947,
+   0.0,
+   0.54266645499787
+  ],
+  "S2 percentile - ours, hard": [
+   -0.2352776211991162,
+   -0.6199972220554568,
+   -0.006510939365042525
+  ]
+ },
+ "persp_success": {
+  "combined (25 deg + hard + ~20 lux)": {
+   "P1": 83.3,
+   "P2": 91.7,
+   "fusion": 100.0,
+   "fusion -area": 100.0,
+   "fusion -mean": 83.3,
+   "fusion -min": 100.0,
+   "fusion -stab": 100.0,
+   "fusion -views": 100.0
+  },
+  "hard shadow": {
+   "P1": 72.2,
+   "P2": 75.0,
+   "fusion": 97.2,
+   "fusion -area": 97.2,
+   "fusion -mean": 72.2,
+   "fusion -min": 97.2,
+   "fusion -stab": 97.2,
+   "fusion -views": 97.2
+  },
+  "low light (front)": {
+   "P1": 70.8,
+   "P2": 75.0,
+   "fusion": 95.8,
+   "fusion -area": 95.8,
+   "fusion -mean": 70.8,
+   "fusion -min": 95.8,
+   "fusion -stab": 95.8,
+   "fusion -views": 95.8
+  },
+  "soft shadow": {
+   "P1": 33.3,
+   "P2": 25.0,
+   "fusion": 80.6,
+   "fusion -area": 80.6,
+   "fusion -mean": 36.1,
+   "fusion -min": 80.6,
+   "fusion -stab": 80.6,
+   "fusion -views": 80.6
+  },
+  "well-lit, no shadow": {
+   "P1": 41.7,
+   "P2": 25.0,
+   "fusion": 80.6,
+   "fusion -area": 80.6,
+   "fusion -mean": 44.4,
+   "fusion -min": 80.6,
+   "fusion -stab": 80.6,
+   "fusion -views": 80.6
+  }
+ },
+ "persp_overall": {
+  "P1": 55.6,
+  "P2": 51.4,
+  "fusion": 88.9,
+  "fusion -area": 88.9,
+  "fusion -mean": 56.9,
+  "fusion -min": 88.9,
+  "fusion -stab": 88.9,
+  "fusion -views": 88.9
+ },
+ "persp_wrong": {
+  "P1": 42.4,
+  "P2": 47.2,
+  "fusion": 11.1,
+  "fusion -area": 11.1,
+  "fusion -mean": 43.1,
+  "fusion -min": 11.1,
+  "fusion -stab": 11.1,
+  "fusion -views": 10.4
+ },
+ "persp_time_ms": {
+  "P1": 93.9,
+  "P2": 98.7,
+  "fusion": 199.0,
+  "fusion -area": 202.6,
+  "fusion -mean": 193.2,
+  "fusion -min": 199.8,
+  "fusion -stab": 191.6,
+  "fusion -views": 137.8
+ },
+ "persp_median_err_pct": {
+  "P1": 0.051,
+  "P2": 0.055,
+  "fusion": 0.051,
+  "fusion -area": 0.051,
+  "fusion -mean": 0.051,
+  "fusion -min": 0.051,
+  "fusion -stab": 0.051,
+  "fusion -views": 0.051
+ },
+ "persp_bootstrap_fusion_minus_P1": [
+  33.333333333333336,
+  21.52777777777777,
+  46.52777777777777
+ ],
+ "persp_bootstrap_fusion_minus_P2": [
+  37.5,
+  26.388888888888896,
+  48.611111111111114
+ ],
+ "persp_cer_by_angle": {
+  "a00_none": {
+   "Fusion (ours)": 0.33,
+   "Manual corners": 0.84,
+   "No rectification": 8.93,
+   "P1": 5.85,
+   "P2": 14.13
+  },
+  "a25_none": {
+   "Fusion (ours)": 1.56,
+   "Manual corners": 0.95,
+   "No rectification": 32.42,
+   "P1": 21.84,
+   "P2": 13.79
+  },
+  "a45_none": {
+   "Fusion (ours)": 15.51,
+   "Manual corners": 0.35,
+   "No rectification": 55.22,
+   "P1": 41.23,
+   "P2": 43.26
+  }
+ },
+ "lowlight_cer": {
+  "a00_lux05": {
+   "CLAHE": 100.0,
+   "CLAHE + NLM": 8.61,
+   "LIME": 100.0,
+   "LIME + NLM": 3.95,
+   "LIME + gain-aware (ours)": 3.98,
+   "NLM before LIME": 4.03,
+   "None": 100.0
+  },
+  "a00_lux20": {
+   "CLAHE": 2.98,
+   "CLAHE + NLM": 2.94,
+   "LIME": 0.39,
+   "LIME + NLM": 0.37,
+   "LIME + gain-aware (ours)": 0.42,
+   "NLM before LIME": 0.39,
+   "None": 0.4
+  },
+  "a00_none": {
+   "CLAHE": 1.47,
+   "CLAHE + NLM": 1.47,
+   "LIME": 0.97,
+   "LIME + NLM": 0.97,
+   "LIME + gain-aware (ours)": 0.97,
+   "NLM before LIME": 0.92,
+   "None": 0.84
+  }
+ },
+ "lowlight_psnr": {
+  "a00_lux05": {
+   "CLAHE": 20.03,
+   "CLAHE + NLM": 22.33,
+   "LIME": 20.73,
+   "LIME + NLM": 25.48,
+   "LIME + gain-aware (ours)": 25.57,
+   "NLM before LIME": 25.48,
+   "None": 20.76
+  },
+  "a00_lux20": {
+   "CLAHE": 23.9,
+   "CLAHE + NLM": 24.02,
+   "LIME": 28.97,
+   "LIME + NLM": 32.5,
+   "LIME + gain-aware (ours)": 32.41,
+   "NLM before LIME": 32.52,
+   "None": 28.79
+  }
+ },
+ "lowlight_ssim": {
+  "a00_lux05": {
+   "CLAHE": 0.356,
+   "CLAHE + NLM": 0.775,
+   "LIME": 0.356,
+   "LIME + NLM": 0.755,
+   "LIME + gain-aware (ours)": 0.758,
+   "NLM before LIME": 0.75,
+   "None": 0.355
+  },
+  "a00_lux20": {
+   "CLAHE": 0.576,
+   "CLAHE + NLM": 0.603,
+   "LIME": 0.667,
+   "LIME + NLM": 0.959,
+   "LIME + gain-aware (ours)": 0.958,
+   "NLM before LIME": 0.958,
+   "None": 0.668
+  }
+ },
+ "lowlight_time": {
+  "CLAHE": 0.09,
+  "CLAHE + NLM": 0.28,
+  "LIME": 0.24,
+  "LIME + NLM": 0.49,
+  "LIME + gain-aware (ours)": 1.11,
+  "NLM before LIME": 0.39,
+  "None": 0.03
+ },
+ "lowlight_bootstrap": {
+  "LIME+NLM - ours, a00_lux20": [
+   -0.054824268935285074,
+   -0.12827952991392996,
+   0.0007290289067094953
+  ],
+  "LIME+NLM - ours, a00_lux05": [
+   -0.024532769208698346,
+   -0.20032749334455216,
+   0.13151508444906687
+  ]
+ },
+ "combined_cer": {
+  "Auto: rect only": 46.91,
+  "Auto: rect>LL (no shadow step)": 35.75,
+  "Auto: rect>LL>shadow": 6.19,
+  "Auto: rect>LL>shadow, baselines": 4.73,
+  "Auto: rect>LL>shadow, no denoise": 34.21,
+  "Auto: rect>shadow (no low-light step)": 32.82,
+  "Auto: rect>shadow>LL": 23.07,
+  "GT: rect only": 47.18,
+  "GT: rect>LL (no shadow step)": 36.63,
+  "GT: rect>LL>shadow": 8.32,
+  "GT: rect>LL>shadow, baselines": 6.11,
+  "GT: rect>LL>shadow, no denoise": 38.83,
+  "GT: rect>shadow (no low-light step)": 39.24,
+  "GT: rect>shadow>LL": 24.32,
+  "No processing": 65.82,
+  "P1: rect>LL>shadow": 21.85,
+  "P2: rect>LL>shadow": 12.36
+ },
+ "combined_detected_pct": 100.0,
+ "combined_time": {
+  "Auto: rect only": 0.14,
+  "Auto: rect>LL (no shadow step)": 1.62,
+  "Auto: rect>LL>shadow": 2.07,
+  "Auto: rect>LL>shadow, baselines": 1.02,
+  "Auto: rect>LL>shadow, no denoise": 0.88,
+  "Auto: rect>shadow (no low-light step)": 0.41,
+  "Auto: rect>shadow>LL": 0.54,
+  "GT: rect only": 0.04,
+  "GT: rect>LL (no shadow step)": 1.61,
+  "GT: rect>LL>shadow": 1.82,
+  "GT: rect>LL>shadow, baselines": 1.01,
+  "GT: rect>LL>shadow, no denoise": 0.35,
+  "GT: rect>shadow (no low-light step)": 0.14,
+  "GT: rect>shadow>LL": 0.26,
+  "No processing": 0.04,
+  "P1: rect>LL>shadow": 1.89,
+  "P2: rect>LL>shadow": 1.38
+ },
+ "combined_bootstrap_order": [
+  15.997267131856987,
+  9.727893601519527,
+  21.787121347280916
+ ],
+ "params": {
+  "shadow": {
+   "S1_w": 15,
+   "S2_w": 8,
+   "sauvola_w": 25,
+   "S1_alpha": 1.0,
+   "S2_alpha": 0.6
+  },
+  "persp": {
+   "w_mean": 1.0,
+   "w_min": 0.0,
+   "w_area": 0.0,
+   "w_stab": 0.0,
+   "tau": 0.3,
+   "dev_ok": 134,
+   "dev_wrong": 10
+  },
+  "lowlight": {
+   "clip": 1.5,
+   "gamma": 0.65,
+   "k_clahe": 3.2,
+   "k_lime": 2.6,
+   "k_pre": 2.6,
+   "k_weak": 2.4,
+   "k_strong": 2.6,
+   "g0": 1.5
+  },
+  "order": "LL>shadow"
+ }
+}

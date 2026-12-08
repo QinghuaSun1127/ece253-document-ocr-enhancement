@@ -1,0 +1,17 @@
+<section id="dataset" data-transition="fade">
+<p class="eyebrow">DATASET</p>
+<h2>Five public sets of real phone photos</h2>
+<p class="owner">Qinghua</p>
+<img class="fig" src="/_blob/4cbfa49deef870e7f70fdfaed2f83475" alt="One sample from each dataset: a SmartDoc video frame, a SmartDoc-QA page under a grid shadow, a Kligler page under a cast shadow, a LOL low-light photo and a MIDV-2019 identity card in low light" style="width:1664px; height:233px; object-fit:contain; margin-top:36px;">
+<table style="margin-top:24px;">
+<tr><th style="width:17%; text-align:left;">Dataset</th><th style="width:31%; text-align:left;">Real photos of</th><th style="width:20%; text-align:left;">Ground truth</th><th style="width:16%; text-align:left;">Used for</th><th style="text-align:right;">Held-out test</th></tr>
+<tr><td>SmartDoc 2015</td><td>A4 pages on 5 desks, phone video</td><td>Page corners</td><td>Perspective</td><td style="text-align:right;">1,902 frames</td></tr>
+<tr><td>SmartDoc-QA</td><td>Pages under 5 lightings, 2 phones</td><td>Full transcript</td><td>Shadow, OCR</td><td style="text-align:right;">400 photos</td></tr>
+<tr><td>Kligler</td><td>Pages under hard cast shadows</td><td>Shadow-free photo</td><td>Shadow</td><td style="text-align:right;">156 photos</td></tr>
+<tr><td>LOL</td><td>Indoor scenes in low light</td><td>Normal-light photo</td><td>Low light</td><td style="text-align:right;">115 pairs</td></tr>
+<tr><td>MIDV-2019</td><td>Hand-held ID cards in low light</td><td>Corners, field text</td><td>Low light</td><td style="text-align:right;">465 frames</td></tr>
+</table>
+<p class="note" style="margin-top:20px;">Each set is split by document into development and held-out parts. Every parameter was chosen on development data only. No public set has all three artifacts in one photo, so that single case uses our simulated captures.</p>
+<p class="foot">Document Image Enhancement for Smartphone OCR</p><p class="pageno">3</p>
+<aside>[1:05–1:55, Qinghua] All of our data are real phone photos from five public datasets. SmartDoc 2015 gives video frames of pages on five desks, with true page corners. SmartDoc-QA gives pages under five lighting conditions, including real cast shadows, from two phones, with the full transcript. Kligler pairs each shadowed page with a shadow-free photo. LOL pairs real low-light photos with normal-light ones. MIDV-2019 has hand-held identity cards filmed in very low light. We split every set by document. All parameters were chosen on the development part, and every number that follows is from the held-out part.</aside>
+</section>

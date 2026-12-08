@@ -1,0 +1,275 @@
+{
+ "n_frames": 465,
+ "n_docs": 12,
+ "frames_per_light": {
+  "low": 237,
+  "normal": 228
+ },
+ "median_gray": {
+  "low": 8.0,
+  "normal": 124.0
+ },
+ "field_cer_by_light": {
+  "None": {
+   "low": 79.371,
+   "normal": 38.087,
+   "time": 0.088
+  },
+  "CLAHE": {
+   "low": 75.877,
+   "normal": 38.324,
+   "time": 0.211
+  },
+  "LIME": {
+   "low": 73.591,
+   "normal": 34.368,
+   "time": 0.386
+  },
+  "CLAHE + NLM": {
+   "low": 75.068,
+   "normal": 38.324,
+   "time": 0.32
+  },
+  "NLM before LIME": {
+   "low": 72.484,
+   "normal": 33.449,
+   "time": 0.675
+  },
+  "LIME + NLM": {
+   "low": 72.625,
+   "normal": 34.599,
+   "time": 0.643
+  },
+  "LIME + gain-aware (ours)": {
+   "low": 72.533,
+   "normal": 34.885,
+   "time": 1.185
+  },
+  "P1 detect, no enhancement": {
+   "low": 88.066,
+   "normal": 79.052,
+   "time": 0.194
+  },
+  "P1 detect + LIME + NLM": {
+   "low": 85.131,
+   "normal": 78.847,
+   "time": 0.679
+  },
+  "P2 detect, no enhancement": {
+   "low": 82.349,
+   "normal": 85.064,
+   "time": 0.208
+  },
+  "P2 detect + LIME + NLM": {
+   "low": 77.378,
+   "normal": 85.005,
+   "time": 0.692
+  },
+  "Fusion detect, no enhancement": {
+   "low": 83.115,
+   "normal": 79.945,
+   "time": 0.382
+  },
+  "Fusion detect + LIME + NLM": {
+   "low": 78.244,
+   "normal": 78.386,
+   "time": 0.877
+  },
+  "Fusion detect + gain-aware (all ours)": {
+   "low": 79.006,
+   "normal": 78.56,
+   "time": 1.338
+  }
+ },
+ "detection": {
+  "low": {
+   "Fusion - area": {
+    "ji": 0.9006,
+    "ji90": 0.8228,
+    "found": 0.8819,
+    "wrong": 0.0253
+   },
+   "Fusion - color": {
+    "ji": 0.8472,
+    "ji90": 0.7173,
+    "found": 0.8101,
+    "wrong": 0.0211
+   },
+   "Fusion - mean": {
+    "ji": 0.9184,
+    "ji90": 0.8481,
+    "found": 0.9114,
+    "wrong": 0.0127
+   },
+   "Fusion - min": {
+    "ji": 0.9142,
+    "ji90": 0.8354,
+    "found": 0.8987,
+    "wrong": 0.0253
+   },
+   "Fusion - stab": {
+    "ji": 0.9075,
+    "ji90": 0.8228,
+    "found": 0.8861,
+    "wrong": 0.0253
+   },
+   "Fusion - views": {
+    "ji": 0.736,
+    "ji90": 0.5738,
+    "found": 0.692,
+    "wrong": 0.0295
+   },
+   "Fusion detect, no enhancement": {
+    "ji": 0.9075,
+    "ji90": 0.8228,
+    "found": 0.8861,
+    "wrong": 0.0253
+   },
+   "P1 detect, no enhancement": {
+    "ji": 0.8133,
+    "ji90": 0.2532,
+    "found": 0.346,
+    "wrong": 0.0
+   },
+   "P2 detect, no enhancement": {
+    "ji": 0.9126,
+    "ji90": 0.8101,
+    "found": 0.8565,
+    "wrong": 0.0042
+   }
+  },
+  "normal": {
+   "Fusion - area": {
+    "ji": 0.4315,
+    "ji90": 0.307,
+    "found": 0.364,
+    "wrong": 0.1096
+   },
+   "Fusion - color": {
+    "ji": 0.407,
+    "ji90": 0.2719,
+    "found": 0.3202,
+    "wrong": 0.0526
+   },
+   "Fusion - mean": {
+    "ji": 0.4985,
+    "ji90": 0.2982,
+    "found": 0.3553,
+    "wrong": 0.1053
+   },
+   "Fusion - min": {
+    "ji": 0.5513,
+    "ji90": 0.3289,
+    "found": 0.386,
+    "wrong": 0.2675
+   },
+   "Fusion - stab": {
+    "ji": 0.4887,
+    "ji90": 0.3202,
+    "found": 0.3772,
+    "wrong": 0.1404
+   },
+   "Fusion - views": {
+    "ji": 0.3028,
+    "ji90": 0.2105,
+    "found": 0.2456,
+    "wrong": 0.0044
+   },
+   "Fusion detect, no enhancement": {
+    "ji": 0.4887,
+    "ji90": 0.3202,
+    "found": 0.3772,
+    "wrong": 0.1404
+   },
+   "P1 detect, no enhancement": {
+    "ji": 0.4882,
+    "ji90": 0.2763,
+    "found": 0.3421,
+    "wrong": 0.2149
+   },
+   "P2 detect, no enhancement": {
+    "ji": 0.3937,
+    "ji90": 0.2412,
+    "found": 0.2588,
+    "wrong": 0.3509
+   }
+  }
+ },
+ "bootstrap_over_documents": {
+  "[low light, CER] None minus LIME + NLM": [
+   6.798942016607904,
+   3.91039734360599,
+   9.831331452150852
+  ],
+  "[low light, CER] LIME minus LIME + NLM": [
+   0.9325604822446092,
+   -0.4291221798362849,
+   2.1441804268869893
+  ],
+  "[low light, CER] LIME + NLM minus LIME + gain-aware (ours)": [
+   0.11914516995711348,
+   -0.7262536828953893,
+   1.0258097696376567
+  ],
+  "[low light, CER] CLAHE + NLM minus LIME + NLM": [
+   2.437393760772775,
+   -0.352209781381208,
+   4.941631571661641
+  ],
+  "[low light, CER] NLM before LIME minus LIME + NLM": [
+   -0.16080650975827737,
+   -1.3359147830846023,
+   0.9594382622495061
+  ],
+  "[low light, CER] P1 detect + LIME + NLM minus Fusion detect + LIME + NLM": [
+   6.812345003748091,
+   0.7083499860887368,
+   13.367093177383856
+  ],
+  "[low light, CER] P2 detect + LIME + NLM minus Fusion detect + LIME + NLM": [
+   -0.8073560506463355,
+   -4.388351733237159,
+   2.060917279993555
+  ],
+  "[low, JI] fusion minus P1 detect, no enhancement": [
+   0.09374331092674147,
+   0.029859809593031368,
+   0.15174637182552458
+  ],
+  "[low, JI] fusion minus P2 detect, no enhancement": [
+   -0.004762975179971253,
+   -0.05570964624403771,
+   0.03873819255848904
+  ],
+  "[low, JI] fusion minus Fusion - views": [
+   0.17076869550361048,
+   0.11181295267014305,
+   0.23373021501916105
+  ],
+  "[low, JI] fusion minus Fusion - color": [
+   0.05966983247809634,
+   0.020410174290116902,
+   0.11523542222649344
+  ],
+  "[normal, JI] fusion minus P1 detect, no enhancement": [
+   0.00292842663317563,
+   -0.09387667085727636,
+   0.115368096243032
+  ],
+  "[normal, JI] fusion minus P2 detect, no enhancement": [
+   0.09320876815140722,
+   0.027000236527969505,
+   0.16722469292633663
+  ],
+  "[normal, JI] fusion minus Fusion - views": [
+   0.18518716649267788,
+   0.12806976225661743,
+   0.2510553196375097
+  ],
+  "[normal, JI] fusion minus Fusion - color": [
+   0.08024619126096501,
+   0.03345659183839728,
+   0.1300483149833818
+  ]
+ }
+}

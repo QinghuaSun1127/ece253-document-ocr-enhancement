@@ -1,0 +1,30 @@
+<section id="shadow" data-transition="fade">
+<p class="eyebrow">ARTIFACT 1 · SHADOWS</p>
+<h2>Real shadows: 48.4% → 5.7% CER</h2>
+<p class="owner">Qinghua</p>
+<div class="cols">
+<div class="col" style="width:900px;">
+<p class="t" style="font-size:26px;">Estimate background B, output J = c·I / max(B, ε). <b>S1</b>: grayscale closing. <b>S2</b>: 90th-percentile tiles. <span class="ours-tag">Ours</span>: window w = α·ĥ from the median text height ĥ.</p>
+<table>
+<tr><th style="width:40%; text-align:left;">CER %, SmartDoc-QA</th><th style="text-align:right;">Even light</th><th style="text-align:right;">Shadow</th><th style="text-align:right;">All 400</th><th style="text-align:right;">Time s</th></tr>
+<tr><td>Rectify only</td><td style="text-align:right;">6.9</td><td style="text-align:right;">48.4</td><td style="text-align:right;">33.9</td><td style="text-align:right;">0.20</td></tr>
+<tr><td>Sauvola binarization</td><td style="text-align:right;">6.6</td><td style="text-align:right;">6.3</td><td style="text-align:right;">6.4</td><td style="text-align:right;">0.48</td></tr>
+<tr><td>S1 closing</td><td style="text-align:right;">5.9</td><td style="text-align:right;">5.7</td><td style="text-align:right;">5.8</td><td style="text-align:right;">0.35</td></tr>
+<tr style="background:#FDEEE5;"><td>S1 + text-scale (ours)</td><td style="text-align:right;">6.3</td><td style="text-align:right;">5.9</td><td style="text-align:right;">6.0</td><td style="text-align:right;">0.30</td></tr>
+<tr><td>S2 percentile</td><td style="text-align:right;">6.3</td><td style="text-align:right;">5.6</td><td style="text-align:right;">5.8</td><td style="text-align:right;">2.99</td></tr>
+<tr style="background:#FDEEE5;"><td>S2 + text-scale (ours)</td><td style="text-align:right;">6.4</td><td style="text-align:right;">5.4</td><td style="text-align:right;">5.7</td><td style="text-align:right;">3.31</td></tr>
+</table>
+<p class="note">Kligler, 156 photos, SSIM against the shadow-free photo: no correction 0.874, S1 0.925, S1 + text-scale 0.915, S2 0.915.</p>
+</div>
+<div class="col" style="width:708px;">
+<img class="fig" src="/_blob/7855d7930f3f4b6ea5ac65188929692f" alt="A phone photo of a page under a grid shadow, the rectified page with the shadow, and the same region after S1 closing" style="width:708px; height:330px; object-fit:contain;">
+<div class="pts" style="gap:12px;">
+<p class="t"><b>Under a real shadow OCR loses half the page;</b> background division brings the error back to the even-light level.</p>
+<p class="t"><b>Text-scale window: no gain.</b> S1 difference −0.2 points (95% CI −1.0 to 0.3); slightly lower SSIM on Kligler.</p>
+<p class="t"><b>Pick S1:</b> all four methods are within one point, and S1 is 8 times faster than S2.</p>
+</div>
+</div>
+</div>
+<p class="foot">Held-out documents · fusion rectification · shadow = lighting conditions L3 to L5 (260 photos)</p><p class="pageno">4</p>
+<aside>[1:55–3:05, Qinghua] A shadow is a local drop in light. Tesseract binarizes with one global threshold, so the shaded part of the page is lost. On the 260 real shadow photos of SmartDoc-QA, the error after rectification alone is 48 percent. Our two baselines estimate the paper background and divide it out. S1 uses a grayscale closing, S2 uses the 90th percentile in tiles. Both bring the error down to about 6 percent, the same level as photos with even light. Our adaptation sets the window from the measured text height. It did not help: the difference from fixed S1 is 0.2 points in the wrong direction, inside the confidence interval, and on the Kligler set its SSIM is slightly lower. So our first hypothesis is not supported. The practical choice is plain S1: the same accuracy as S2 at a third of a second instead of three.</aside>
+</section>

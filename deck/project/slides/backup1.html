@@ -1,0 +1,30 @@
+<section id="backup1" data-transition="fade">
+<p class="eyebrow">BACKUP · FUSION ABLATION</p>
+<h2>What each part of the fusion contributes</h2>
+<div class="cols">
+<div class="col" style="width:1000px;">
+<table>
+<tr><th style="width:40%; text-align:left;">SmartDoc 2015, held-out</th><th style="text-align:right;">Mean JI</th><th style="text-align:right;">Wrong</th><th style="text-align:right;">No page</th><th style="text-align:right;">Desk 4 JI</th></tr>
+<tr style="background:#FDEEE5;"><td>Fusion, three views</td><td style="text-align:right;">0.883</td><td style="text-align:right;">3.0%</td><td style="text-align:right;">6.8%</td><td style="text-align:right;">0.97</td></tr>
+<tr><td>− chroma view</td><td style="text-align:right;">0.814</td><td style="text-align:right;">4.9%</td><td style="text-align:right;">12.0%</td><td style="text-align:right;">0.62</td></tr>
+<tr><td>− both extra views</td><td style="text-align:right;">0.789</td><td style="text-align:right;">4.1%</td><td style="text-align:right;">15.5%</td><td style="text-align:right;">0.49</td></tr>
+<tr><td>− mean side support</td><td style="text-align:right;">0.886</td><td style="text-align:right;">3.4%</td><td style="text-align:right;">6.0%</td><td style="text-align:right;">0.97</td></tr>
+<tr><td>− minimum side support</td><td style="text-align:right;">0.895</td><td style="text-align:right;">6.0%</td><td style="text-align:right;">2.8%</td><td style="text-align:right;">0.97</td></tr>
+<tr><td>− area plausibility</td><td style="text-align:right;">0.872</td><td style="text-align:right;">3.0%</td><td style="text-align:right;">8.3%</td><td style="text-align:right;">0.94</td></tr>
+<tr><td>P1 contour</td><td style="text-align:right;">0.788</td><td style="text-align:right;">9.2%</td><td style="text-align:right;">9.1%</td><td style="text-align:right;">0.56</td></tr>
+<tr><td>P2 Hough</td><td style="text-align:right;">0.534</td><td style="text-align:right;">33.4%</td><td style="text-align:right;">10.2%</td><td style="text-align:right;">0.43</td></tr>
+</table>
+<p class="note">Views: gray, contrast-normalized gray, chroma = max(R,G,B) − min(R,G,B). Weights on development videos: mean 0.47, minimum 0.27, area 0.27, stability 0; accept if the score is at least 0.7.</p>
+</div>
+<div class="col" style="width:608px;">
+<div class="pts" style="gap:18px;">
+<p class="t"><b>The views matter most.</b> A white page on a tinted desk has little gray contrast but a clear chroma step: +0.069 mean JI (95% CI 0.056 to 0.085).</p>
+<p class="t"><b>Minimum side support trades coverage for safety:</b> without it more pages are returned, and twice as many are wrong.</p>
+<p class="t"><b>Stability got zero weight</b> on real video, so it has no effect.</p>
+<p class="t"><b>Desk 5 stays unsolved:</b> the page lies on other white sheets under a cable and pens. Mean JI 0.07.</p>
+</div>
+</div>
+</div>
+<p class="foot">Backup slide · 1,902 frames · wrong = quadrilateral returned with JI below 0.5</p><p class="pageno">9</p>
+<aside>[Backup, for questions] This is the ablation of our fusion detector on held-out SmartDoc frames. The extra views contribute most: the chroma view alone adds 0.07 to the mean Jaccard index, because a white page on a tinted desk has little gray contrast. Removing the minimum-side-support term returns more pages but doubles the wrong ones, which is why the tuning kept it. The stability term received zero weight. Desk five remains a failure case for every method.</aside>
+</section>

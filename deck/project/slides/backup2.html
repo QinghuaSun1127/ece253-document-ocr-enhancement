@@ -1,0 +1,19 @@
+<section id="backup2" data-transition="fade">
+<p class="eyebrow">BACKUP · PROTOCOL</p>
+<h2>How the numbers were obtained</h2>
+<table style="margin-top:36px;">
+<tr><th style="width:17%; text-align:left;">Dataset</th><th style="width:27%; text-align:left;">Development</th><th style="width:27%; text-align:left;">Held-out</th><th style="text-align:left;">Chosen on development</th></tr>
+<tr><td>SmartDoc 2015</td><td>Documents 1–2, 60 videos</td><td>Documents 3–5, 90 videos</td><td>Edge thresholds, fusion weights</td></tr>
+<tr><td>SmartDoc-QA</td><td>Odd documents</td><td>Even documents, 400 photos</td><td>Shadow windows, by CER</td></tr>
+<tr><td>Kligler</td><td>144 photos</td><td>156 photos, 12 documents</td><td>Shadow windows, by SSIM</td></tr>
+<tr><td>LOL</td><td>60 pairs</td><td>115 pairs</td><td>Gamma, clip limit, NLM strength</td></tr>
+<tr><td>MIDV-2019</td><td>8 documents</td><td>12 documents, 465 frames</td><td>Gamma, clip limit, NLM strength</td></tr>
+</table>
+<div class="pts" style="margin-top:32px; gap:14px;">
+<p class="t"><b>OCR:</b> Tesseract 5.4 LSTM, English, one fixed configuration for every method. CER = edit distance / reference length.</p>
+<p class="t"><b>Statistics:</b> paired bootstrap over documents, 10,000 resamples, 95% intervals.</p>
+<p class="t"><b>Disclosure:</b> the detector was revised twice (edge thresholds, chroma view) after held-out failures were seen. Each revision was designed and tuned on development videos only.</p>
+</div>
+<p class="foot">Backup slide</p><p class="pageno">10</p>
+<aside>[Backup, for questions] Every dataset is split by document, so no document appears on both sides. Parameters were chosen on the development part only. Confidence intervals come from a paired bootstrap over documents. We revised the page detector twice after seeing failures on held-out videos; both revisions were designed and tuned on development videos.</aside>
+</section>

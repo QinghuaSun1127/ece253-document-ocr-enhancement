@@ -1,0 +1,987 @@
+﻿===== smartdoc_test
+{
+ "n_frames": 1902,
+ "n_videos": 90,
+ "n_docs": 18,
+ "overall": {
+  "Fusion (ours)": {
+   "ji": 0.8833,
+   "ji90": 0.887,
+   "found": 0.8891,
+   "wrong": 0.0305,
+   "none": 0.0683,
+   "time": 0.2067
+  },
+  "Fusion - area term": {
+   "ji": 0.8717,
+   "ji90": 0.8785,
+   "found": 0.8807,
+   "wrong": 0.0305,
+   "none": 0.0831,
+   "time": 0.2106
+  },
+  "Fusion - chroma view": {
+   "ji": 0.8141,
+   "ji90": 0.7818,
+   "found": 0.7918,
+   "wrong": 0.0489,
+   "none": 0.1199,
+   "time": 0.1503
+  },
+  "Fusion - mean term": {
+   "ji": 0.8865,
+   "ji90": 0.8843,
+   "found": 0.887,
+   "wrong": 0.0342,
+   "none": 0.0599,
+   "time": 0.2081
+  },
+  "Fusion - min term": {
+   "ji": 0.895,
+   "ji90": 0.8901,
+   "found": 0.8917,
+   "wrong": 0.0599,
+   "none": 0.0284,
+   "time": 0.2077
+  },
+  "Fusion - second view": {
+   "ji": 0.7894,
+   "ji90": 0.7655,
+   "found": 0.7734,
+   "wrong": 0.041,
+   "none": 0.1546,
+   "time": 0.0954
+  },
+  "Fusion - stability term": {
+   "ji": 0.8833,
+   "ji90": 0.887,
+   "found": 0.8891,
+   "wrong": 0.0305,
+   "none": 0.0683,
+   "time": 0.2111
+  },
+  "P1 contour": {
+   "ji": 0.7884,
+   "ji90": 0.7292,
+   "found": 0.7466,
+   "wrong": 0.0915,
+   "none": 0.091,
+   "time": 0.0689
+  },
+  "P2 Hough": {
+   "ji": 0.5341,
+   "ji90": 0.3128,
+   "found": 0.3328,
+   "wrong": 0.3344,
+   "none": 0.1025,
+   "time": 0.0764
+  }
+ },
+ "mean_ji_by_background": {
+  "Fusion (ours)": {
+   "background01": 0.9746,
+   "background02": 0.979,
+   "background03": 0.9874,
+   "background04": 0.9701,
+   "background05": 0.0656
+  },
+  "Fusion - area term": {
+   "background01": 0.9729,
+   "background02": 0.9769,
+   "background03": 0.9874,
+   "background04": 0.9426,
+   "background05": 0.0073
+  },
+  "Fusion - chroma view": {
+   "background01": 0.9738,
+   "background02": 0.9671,
+   "background03": 0.9874,
+   "background04": 0.6188,
+   "background05": 0.0
+  },
+  "Fusion - mean term": {
+   "background01": 0.9733,
+   "background02": 0.9769,
+   "background03": 0.9874,
+   "background04": 0.9654,
+   "background05": 0.1117
+  },
+  "Fusion - min term": {
+   "background01": 0.9782,
+   "background02": 0.979,
+   "background03": 0.9874,
+   "background04": 0.9732,
+   "background05": 0.1642
+  },
+  "Fusion - second view": {
+   "background01": 0.9662,
+   "background02": 0.9649,
+   "background03": 0.9875,
+   "background04": 0.4869,
+   "background05": 0.0
+  },
+  "Fusion - stability term": {
+   "background01": 0.9746,
+   "background02": 0.979,
+   "background03": 0.9874,
+   "background04": 0.9701,
+   "background05": 0.0656
+  },
+  "P1 contour": {
+   "background01": 0.9801,
+   "background02": 0.8983,
+   "background03": 0.9825,
+   "background04": 0.5566,
+   "background05": 0.0107
+  },
+  "P2 Hough": {
+   "background01": 0.603,
+   "background02": 0.7644,
+   "background03": 0.5238,
+   "background04": 0.4291,
+   "background05": 0.0252
+  }
+ },
+ "ji90_by_background": {
+  "Fusion (ours)": {
+   "background01": 0.9788,
+   "background02": 1.0,
+   "background03": 1.0,
+   "background04": 0.9688,
+   "background05": 0.0152
+  },
+  "Fusion - area term": {
+   "background01": 0.9788,
+   "background02": 0.9978,
+   "background03": 1.0,
+   "background04": 0.9315,
+   "background05": 0.0
+  },
+  "Fusion - chroma view": {
+   "background01": 0.9767,
+   "background02": 0.9849,
+   "background03": 1.0,
+   "background04": 0.3801,
+   "background05": 0.0
+  },
+  "Fusion - mean term": {
+   "background01": 0.9746,
+   "background02": 0.9978,
+   "background03": 1.0,
+   "background04": 0.9626,
+   "background05": 0.0152
+  },
+  "Fusion - min term": {
+   "background01": 0.9873,
+   "background02": 1.0,
+   "background03": 1.0,
+   "background04": 0.9751,
+   "background05": 0.0152
+  },
+  "Fusion - second view": {
+   "background01": 0.9682,
+   "background02": 0.9827,
+   "background03": 1.0,
+   "background04": 0.2991,
+   "background05": 0.0
+  },
+  "Fusion - stability term": {
+   "background01": 0.9788,
+   "background02": 1.0,
+   "background03": 1.0,
+   "background04": 0.9688,
+   "background05": 0.0152
+  },
+  "P1 contour": {
+   "background01": 0.9809,
+   "background02": 0.9093,
+   "background03": 0.9955,
+   "background04": 0.1776,
+   "background05": 0.0
+  },
+  "P2 Hough": {
+   "background01": 0.1102,
+   "background02": 0.6587,
+   "background03": 0.4062,
+   "background04": 0.1745,
+   "background05": 0.0
+  }
+ },
+ "bootstrap_over_documents_mean_ji": {
+  "fusion minus P1 contour": [
+   0.09462622799618386,
+   0.07419593863680038,
+   0.11867786980269222
+  ],
+  "fusion minus P2 Hough": [
+   0.34827405436292025,
+   0.3090368430444622,
+   0.38691004938693985
+  ],
+  "fusion minus Fusion - min term": [
+   -0.01174649910327227,
+   -0.01601834378482527,
+   -0.007827426220040963
+  ],
+  "fusion minus Fusion - stability term": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fusion minus Fusion - second view": [
+   0.0942323427177176,
+   0.07960255403199018,
+   0.11198518386738726
+  ],
+  "fusion minus Fusion - chroma view": [
+   0.06939504928242461,
+   0.05637191071653671,
+   0.08480261894684175
+  ]
+ }
+}
+===== sdqa_test
+{
+ "n_photos": 400,
+ "n_docs": 10,
+ "photos_per_light": {
+  "L1": 20,
+  "L2": 120,
+  "L3": 120,
+  "L4": 120,
+  "L5": 20
+ },
+ "cer_by_light": {
+  "No processing": {
+   "L1": 16.954,
+   "L2": 29.314,
+   "L3": 37.933,
+   "L4": 32.757,
+   "L5": 16.961,
+   "all": 31.697,
+   "median": 21.961,
+   "time": 0.033
+  },
+  "P1 rectify": {
+   "L1": 6.341,
+   "L2": 6.966,
+   "L3": 87.6,
+   "L4": 40.263,
+   "L5": 31.503,
+   "all": 42.341,
+   "median": 10.208,
+   "time": 0.088
+  },
+  "P2 rectify": {
+   "L1": 10.368,
+   "L2": 8.153,
+   "L3": 55.085,
+   "L4": 26.387,
+   "L5": 29.528,
+   "all": 28.882,
+   "median": 10.166,
+   "time": 0.087
+  },
+  "Fusion rectify": {
+   "L1": 6.311,
+   "L2": 6.965,
+   "L3": 59.371,
+   "L4": 40.264,
+   "L5": 28.958,
+   "all": 33.743,
+   "median": 9.656,
+   "time": 0.181
+  },
+  "Shadow only (S1, no rectify)": {
+   "L1": 28.931,
+   "L2": 31.335,
+   "L3": 29.643,
+   "L4": 37.464,
+   "L5": 23.614,
+   "all": 32.16,
+   "median": 22.186,
+   "time": 0.275
+  },
+  "Fusion + Sauvola": {
+   "L1": 6.299,
+   "L2": 6.655,
+   "L3": 4.674,
+   "L4": 7.85,
+   "L5": 6.648,
+   "all": 6.401,
+   "median": 1.228,
+   "time": 0.455
+  },
+  "Fusion + S1": {
+   "L1": 6.261,
+   "L2": 6.212,
+   "L3": 3.99,
+   "L4": 7.431,
+   "L5": 7.609,
+   "all": 5.983,
+   "median": 1.127,
+   "time": 0.274
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "L1": 6.267,
+   "L2": 6.254,
+   "L3": 4.034,
+   "L4": 7.661,
+   "L5": 6.459,
+   "all": 6.021,
+   "median": 0.978,
+   "time": 0.266
+  },
+  "Fusion + S2": {
+   "L1": 6.304,
+   "L2": 6.275,
+   "L3": 3.73,
+   "L4": 7.383,
+   "L5": 6.309,
+   "all": 5.847,
+   "median": 1.005,
+   "time": 2.78
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "L1": 6.519,
+   "L2": 6.373,
+   "L3": 3.839,
+   "L4": 6.915,
+   "L5": 5.847,
+   "all": 5.756,
+   "median": 1.119,
+   "time": 3.064
+  },
+  "P1 + S1": {
+   "L1": 6.255,
+   "L2": 6.249,
+   "L3": 54.658,
+   "L4": 7.42,
+   "L5": 11.333,
+   "all": 21.378,
+   "median": 3.292,
+   "time": 0.182
+  },
+  "P2 + S1": {
+   "L1": 13.575,
+   "L2": 7.505,
+   "L3": 5.904,
+   "L4": 9.936,
+   "L5": 25.263,
+   "all": 8.946,
+   "median": 1.187,
+   "time": 0.186
+  },
+  "Fusion + LIME+NLM": {
+   "L1": 5.976,
+   "L2": 5.623,
+   "L3": 39.901,
+   "L4": 20.979,
+   "L5": 26.293,
+   "all": 21.564,
+   "median": 2.709,
+   "time": 0.45
+  },
+  "Fusion + LIME+NLM > S1": {
+   "L1": 6.062,
+   "L2": 6.309,
+   "L3": 3.957,
+   "L4": 7.423,
+   "L5": 7.681,
+   "all": 5.994,
+   "median": 0.919,
+   "time": 0.575
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "L1": 6.346,
+   "L2": 6.112,
+   "L3": 4.046,
+   "L4": 7.522,
+   "L5": 7.514,
+   "all": 5.997,
+   "median": 1.14,
+   "time": 0.434
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "L1": 6.317,
+   "L2": 6.283,
+   "L3": 4.207,
+   "L4": 7.633,
+   "L5": 6.839,
+   "all": 6.095,
+   "median": 1.133,
+   "time": 0.65
+  }
+ },
+ "cer_by_view": {
+  "No processing": {
+   "frontal": 19.561,
+   "tilted": 39.788
+  },
+  "P1 rectify": {
+   "frontal": 39.079,
+   "tilted": 44.515
+  },
+  "P2 rectify": {
+   "frontal": 28.839,
+   "tilted": 28.911
+  },
+  "Fusion rectify": {
+   "frontal": 30.551,
+   "tilted": 35.871
+  },
+  "Shadow only (S1, no rectify)": {
+   "frontal": 21.63,
+   "tilted": 39.18
+  },
+  "Fusion + Sauvola": {
+   "frontal": 5.959,
+   "tilted": 6.696
+  },
+  "Fusion + S1": {
+   "frontal": 5.823,
+   "tilted": 6.09
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "frontal": 5.68,
+   "tilted": 6.248
+  },
+  "Fusion + S2": {
+   "frontal": 5.69,
+   "tilted": 5.952
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "frontal": 5.57,
+   "tilted": 5.88
+  },
+  "P1 + S1": {
+   "frontal": 20.746,
+   "tilted": 21.799
+  },
+  "P2 + S1": {
+   "frontal": 12.141,
+   "tilted": 6.816
+  },
+  "Fusion + LIME+NLM": {
+   "frontal": 19.672,
+   "tilted": 22.826
+  },
+  "Fusion + LIME+NLM > S1": {
+   "frontal": 5.831,
+   "tilted": 6.103
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "frontal": 5.709,
+   "tilted": 6.189
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "frontal": 5.764,
+   "tilted": 6.315
+  }
+ },
+ "cer_by_group": {
+  "No processing": {
+   "modern": 34.283,
+   "old": 29.111
+  },
+  "P1 rectify": {
+   "modern": 32.104,
+   "old": 52.578
+  },
+  "P2 rectify": {
+   "modern": 19.964,
+   "old": 37.8
+  },
+  "Fusion rectify": {
+   "modern": 22.076,
+   "old": 45.411
+  },
+  "Shadow only (S1, no rectify)": {
+   "modern": 29.122,
+   "old": 35.198
+  },
+  "Fusion + Sauvola": {
+   "modern": 0.858,
+   "old": 11.944
+  },
+  "Fusion + S1": {
+   "modern": 0.452,
+   "old": 11.514
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "modern": 0.463,
+   "old": 11.579
+  },
+  "Fusion + S2": {
+   "modern": 0.418,
+   "old": 11.276
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "modern": 0.428,
+   "old": 11.084
+  },
+  "P1 + S1": {
+   "modern": 20.588,
+   "old": 22.168
+  },
+  "P2 + S1": {
+   "modern": 1.502,
+   "old": 16.389
+  },
+  "Fusion + LIME+NLM": {
+   "modern": 11.792,
+   "old": 31.336
+  },
+  "Fusion + LIME+NLM > S1": {
+   "modern": 0.459,
+   "old": 11.529
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "modern": 0.452,
+   "old": 11.542
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "modern": 0.451,
+   "old": 11.738
+  }
+ },
+ "cer_by_phone": {
+  "No processing": {
+   "Nok": 16.302,
+   "Sam": 47.092
+  },
+  "P1 rectify": {
+   "Nok": 42.637,
+   "Sam": 42.045
+  },
+  "P2 rectify": {
+   "Nok": 23.197,
+   "Sam": 34.567
+  },
+  "Fusion rectify": {
+   "Nok": 34.863,
+   "Sam": 32.624
+  },
+  "Shadow only (S1, no rectify)": {
+   "Nok": 17.791,
+   "Sam": 46.529
+  },
+  "Fusion + Sauvola": {
+   "Nok": 4.392,
+   "Sam": 8.41
+  },
+  "Fusion + S1": {
+   "Nok": 4.031,
+   "Sam": 7.935
+  },
+  "Fusion + S1 text-scale (ours)": {
+   "Nok": 4.056,
+   "Sam": 7.986
+  },
+  "Fusion + S2": {
+   "Nok": 3.924,
+   "Sam": 7.77
+  },
+  "Fusion + S2 text-scale (ours)": {
+   "Nok": 3.886,
+   "Sam": 7.627
+  },
+  "P1 + S1": {
+   "Nok": 16.801,
+   "Sam": 25.955
+  },
+  "P2 + S1": {
+   "Nok": 7.102,
+   "Sam": 10.789
+  },
+  "Fusion + LIME+NLM": {
+   "Nok": 22.003,
+   "Sam": 21.125
+  },
+  "Fusion + LIME+NLM > S1": {
+   "Nok": 4.034,
+   "Sam": 7.954
+  },
+  "Fusion + S1 > LIME+NLM": {
+   "Nok": 4.046,
+   "Sam": 7.947
+  },
+  "Fusion + gain-aware > S1 text-scale (all ours)": {
+   "Nok": 4.126,
+   "Sam": 8.063
+  }
+ },
+ "page_found_rate": {
+  "Fusion rectify": 1.0,
+  "P1 rectify": 1.0,
+  "P2 rectify": 0.9875
+ },
+ "bootstrap_over_documents_cer": {
+  "[all] No processing minus Fusion rectify": [
+   -2.046411692116913,
+   -14.040252187938329,
+   9.877399345268561
+  ],
+  "[all] P1 rectify minus Fusion rectify": [
+   8.59743923151698,
+   4.983855292771239,
+   12.274744443842263
+  ],
+  "[all] P2 rectify minus Fusion rectify": [
+   -4.861209794373409,
+   -9.537985230322635,
+   -0.06685328909150248
+  ],
+  "[all] Fusion rectify minus Fusion + S1": [
+   27.760159629373142,
+   19.642945548188276,
+   37.26133177239498
+  ],
+  "[all] Fusion + S1 minus Fusion + S1 text-scale (ours)": [
+   -0.03776438963272345,
+   -0.24409941704484073,
+   0.11884592661408909
+  ],
+  "[all] Fusion + S2 minus Fusion + S2 text-scale (ours)": [
+   0.09059872928284267,
+   -0.0476193128389354,
+   0.27060479095661855
+  ],
+  "[all] Fusion + Sauvola minus Fusion + S1": [
+   0.41785927290525005,
+   -0.18368069121700076,
+   1.128117760042119
+  ],
+  "[all] Fusion + S1 minus Fusion + LIME+NLM > S1": [
+   -0.01078200358387063,
+   -0.1554045618705352,
+   0.12461839839357841
+  ],
+  "[all] No processing minus Fusion + S1": [
+   25.713747937256223,
+   18.9150451294608,
+   33.17376146166935
+  ],
+  "[shadow L3-L5] No processing minus Fusion rectify": [
+   -14.281883231692362,
+   -30.7646948863043,
+   0.9879382423347159
+  ],
+  "[shadow L3-L5] P1 rectify minus Fusion rectify": [
+   13.224024018121844,
+   7.66468306859713,
+   18.88089036128138
+  ],
+  "[shadow L3-L5] P2 rectify minus Fusion rectify": [
+   -8.33943871925063,
+   -14.95534704744766,
+   -2.01418014350051
+  ],
+  "[shadow L3-L5] Fusion rectify minus Fusion + S1": [
+   42.35679240866841,
+   29.814621294900533,
+   57.08361227010238
+  ],
+  "[shadow L3-L5] Fusion + S1 minus Fusion + S1 text-scale (ours)": [
+   -0.03832628217207743,
+   -0.2326865245591289,
+   0.1376875283115005
+  ],
+  "[shadow L3-L5] Fusion + S2 minus Fusion + S2 text-scale (ours)": [
+   0.2014407065559986,
+   -0.005662949799274541,
+   0.5527774751492184
+  ],
+  "[shadow L3-L5] Fusion + Sauvola minus Fusion + S1": [
+   0.4353908675572976,
+   -0.33215249190523277,
+   1.208670991442871
+  ],
+  "[shadow L3-L5] Fusion + S1 minus Fusion + LIME+NLM > S1": [
+   0.012654182494123867,
+   -0.1974361660548129,
+   0.26071335365553716
+  ],
+  "[shadow L3-L5] No processing minus Fusion + S1": [
+   28.074909176976053,
+   21.395477968288148,
+   35.27050887579512
+  ]
+ }
+}
+===== midv_test
+{
+ "n_frames": 465,
+ "n_docs": 12,
+ "frames_per_light": {
+  "low": 237,
+  "normal": 228
+ },
+ "median_gray": {
+  "low": 8.0,
+  "normal": 124.0
+ },
+ "field_cer_by_light": {
+  "None": {
+   "low": 79.371,
+   "normal": 38.087,
+   "time": 0.088
+  },
+  "CLAHE": {
+   "low": 75.877,
+   "normal": 38.324,
+   "time": 0.211
+  },
+  "LIME": {
+   "low": 73.591,
+   "normal": 34.368,
+   "time": 0.386
+  },
+  "CLAHE + NLM": {
+   "low": 75.068,
+   "normal": 38.324,
+   "time": 0.32
+  },
+  "NLM before LIME": {
+   "low": 72.484,
+   "normal": 33.449,
+   "time": 0.675
+  },
+  "LIME + NLM": {
+   "low": 72.625,
+   "normal": 34.599,
+   "time": 0.643
+  },
+  "LIME + gain-aware (ours)": {
+   "low": 72.533,
+   "normal": 34.885,
+   "time": 1.185
+  },
+  "P1 detect, no enhancement": {
+   "low": 88.066,
+   "normal": 79.052,
+   "time": 0.194
+  },
+  "P1 detect + LIME + NLM": {
+   "low": 85.131,
+   "normal": 78.847,
+   "time": 0.679
+  },
+  "P2 detect, no enhancement": {
+   "low": 82.349,
+   "normal": 85.064,
+   "time": 0.208
+  },
+  "P2 detect + LIME + NLM": {
+   "low": 77.378,
+   "normal": 85.005,
+   "time": 0.692
+  },
+  "Fusion detect, no enhancement": {
+   "low": 83.115,
+   "normal": 79.945,
+   "time": 0.382
+  },
+  "Fusion detect + LIME + NLM": {
+   "low": 78.244,
+   "normal": 78.386,
+   "time": 0.877
+  },
+  "Fusion detect + gain-aware (all ours)": {
+   "low": 79.006,
+   "normal": 78.56,
+   "time": 1.338
+  }
+ },
+ "detection": {
+  "low": {
+   "Fusion - area": {
+    "ji": 0.9006,
+    "ji90": 0.8228,
+    "found": 0.8819,
+    "wrong": 0.0253
+   },
+   "Fusion - color": {
+    "ji": 0.8472,
+    "ji90": 0.7173,
+    "found": 0.8101,
+    "wrong": 0.0211
+   },
+   "Fusion - mean": {
+    "ji": 0.9184,
+    "ji90": 0.8481,
+    "found": 0.9114,
+    "wrong": 0.0127
+   },
+   "Fusion - min": {
+    "ji": 0.9142,
+    "ji90": 0.8354,
+    "found": 0.8987,
+    "wrong": 0.0253
+   },
+   "Fusion - stab": {
+    "ji": 0.9075,
+    "ji90": 0.8228,
+    "found": 0.8861,
+    "wrong": 0.0253
+   },
+   "Fusion - views": {
+    "ji": 0.736,
+    "ji90": 0.5738,
+    "found": 0.692,
+    "wrong": 0.0295
+   },
+   "Fusion detect, no enhancement": {
+    "ji": 0.9075,
+    "ji90": 0.8228,
+    "found": 0.8861,
+    "wrong": 0.0253
+   },
+   "P1 detect, no enhancement": {
+    "ji": 0.8133,
+    "ji90": 0.2532,
+    "found": 0.346,
+    "wrong": 0.0
+   },
+   "P2 detect, no enhancement": {
+    "ji": 0.9126,
+    "ji90": 0.8101,
+    "found": 0.8565,
+    "wrong": 0.0042
+   }
+  },
+  "normal": {
+   "Fusion - area": {
+    "ji": 0.4315,
+    "ji90": 0.307,
+    "found": 0.364,
+    "wrong": 0.1096
+   },
+   "Fusion - color": {
+    "ji": 0.407,
+    "ji90": 0.2719,
+    "found": 0.3202,
+    "wrong": 0.0526
+   },
+   "Fusion - mean": {
+    "ji": 0.4985,
+    "ji90": 0.2982,
+    "found": 0.3553,
+    "wrong": 0.1053
+   },
+   "Fusion - min": {
+    "ji": 0.5513,
+    "ji90": 0.3289,
+    "found": 0.386,
+    "wrong": 0.2675
+   },
+   "Fusion - stab": {
+    "ji": 0.4887,
+    "ji90": 0.3202,
+    "found": 0.3772,
+    "wrong": 0.1404
+   },
+   "Fusion - views": {
+    "ji": 0.3028,
+    "ji90": 0.2105,
+    "found": 0.2456,
+    "wrong": 0.0044
+   },
+   "Fusion detect, no enhancement": {
+    "ji": 0.4887,
+    "ji90": 0.3202,
+    "found": 0.3772,
+    "wrong": 0.1404
+   },
+   "P1 detect, no enhancement": {
+    "ji": 0.4882,
+    "ji90": 0.2763,
+    "found": 0.3421,
+    "wrong": 0.2149
+   },
+   "P2 detect, no enhancement": {
+    "ji": 0.3937,
+    "ji90": 0.2412,
+    "found": 0.2588,
+    "wrong": 0.3509
+   }
+  }
+ },
+ "bootstrap_over_documents": {
+  "[low light, CER] None minus LIME + NLM": [
+   6.798942016607904,
+   3.91039734360599,
+   9.831331452150852
+  ],
+  "[low light, CER] LIME minus LIME + NLM": [
+   0.9325604822446092,
+   -0.4291221798362849,
+   2.1441804268869893
+  ],
+  "[low light, CER] LIME + NLM minus LIME + gain-aware (ours)": [
+   0.11914516995711348,
+   -0.7262536828953893,
+   1.0258097696376567
+  ],
+  "[low light, CER] CLAHE + NLM minus LIME + NLM": [
+   2.437393760772775,
+   -0.352209781381208,
+   4.941631571661641
+  ],
+  "[low light, CER] NLM before LIME minus LIME + NLM": [
+   -0.16080650975827737,
+   -1.3359147830846023,
+   0.9594382622495061
+  ],
+  "[low light, CER] P1 detect + LIME + NLM minus Fusion detect + LIME + NLM": [
+   6.812345003748091,
+   0.7083499860887368,
+   13.367093177383856
+  ],
+  "[low light, CER] P2 detect + LIME + NLM minus Fusion detect + LIME + NLM": [
+   -0.8073560506463355,
+   -4.388351733237159,
+   2.060917279993555
+  ],
+  "[low, JI] fusion minus P1 detect, no enhancement": [
+   0.09374331092674147,
+   0.029859809593031368,
+   0.15174637182552458
+  ],
+  "[low, JI] fusion minus P2 detect, no enhancement": [
+   -0.004762975179971253,
+   -0.05570964624403771,
+   0.03873819255848904
+  ],
+  "[low, JI] fusion minus Fusion - views": [
+   0.17076869550361048,
+   0.11181295267014305,
+   0.23373021501916105
+  ],
+  "[low, JI] fusion minus Fusion - color": [
+   0.05966983247809634,
+   0.020410174290116902,
+   0.11523542222649344
+  ],
+  "[normal, JI] fusion minus P1 detect, no enhancement": [
+   0.00292842663317563,
+   -0.09387667085727636,
+   0.115368096243032
+  ],
+  "[normal, JI] fusion minus P2 detect, no enhancement": [
+   0.09320876815140722,
+   0.027000236527969505,
+   0.16722469292633663
+  ],
+  "[normal, JI] fusion minus Fusion - views": [
+   0.18518716649267788,
+   0.12806976225661743,
+   0.2510553196375097
+  ],
+  "[normal, JI] fusion minus Fusion - color": [
+   0.08024619126096501,
+   0.03345659183839728,
+   0.1300483149833818
+  ]
+ }
+}

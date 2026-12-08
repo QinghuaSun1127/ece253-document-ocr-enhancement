@@ -1,0 +1,241 @@
+{
+ "n_frames": 1902,
+ "n_videos": 90,
+ "n_docs": 18,
+ "overall": {
+  "Fusion (ours)": {
+   "ji": 0.8833,
+   "ji90": 0.887,
+   "found": 0.8891,
+   "wrong": 0.0305,
+   "none": 0.0683,
+   "time": 0.2067
+  },
+  "Fusion - area term": {
+   "ji": 0.8717,
+   "ji90": 0.8785,
+   "found": 0.8807,
+   "wrong": 0.0305,
+   "none": 0.0831,
+   "time": 0.2106
+  },
+  "Fusion - chroma view": {
+   "ji": 0.8141,
+   "ji90": 0.7818,
+   "found": 0.7918,
+   "wrong": 0.0489,
+   "none": 0.1199,
+   "time": 0.1503
+  },
+  "Fusion - mean term": {
+   "ji": 0.8865,
+   "ji90": 0.8843,
+   "found": 0.887,
+   "wrong": 0.0342,
+   "none": 0.0599,
+   "time": 0.2081
+  },
+  "Fusion - min term": {
+   "ji": 0.895,
+   "ji90": 0.8901,
+   "found": 0.8917,
+   "wrong": 0.0599,
+   "none": 0.0284,
+   "time": 0.2077
+  },
+  "Fusion - second view": {
+   "ji": 0.7894,
+   "ji90": 0.7655,
+   "found": 0.7734,
+   "wrong": 0.041,
+   "none": 0.1546,
+   "time": 0.0954
+  },
+  "Fusion - stability term": {
+   "ji": 0.8833,
+   "ji90": 0.887,
+   "found": 0.8891,
+   "wrong": 0.0305,
+   "none": 0.0683,
+   "time": 0.2111
+  },
+  "P1 contour": {
+   "ji": 0.7884,
+   "ji90": 0.7292,
+   "found": 0.7466,
+   "wrong": 0.0915,
+   "none": 0.091,
+   "time": 0.0689
+  },
+  "P2 Hough": {
+   "ji": 0.5341,
+   "ji90": 0.3128,
+   "found": 0.3328,
+   "wrong": 0.3344,
+   "none": 0.1025,
+   "time": 0.0764
+  }
+ },
+ "mean_ji_by_background": {
+  "Fusion (ours)": {
+   "background01": 0.9746,
+   "background02": 0.979,
+   "background03": 0.9874,
+   "background04": 0.9701,
+   "background05": 0.0656
+  },
+  "Fusion - area term": {
+   "background01": 0.9729,
+   "background02": 0.9769,
+   "background03": 0.9874,
+   "background04": 0.9426,
+   "background05": 0.0073
+  },
+  "Fusion - chroma view": {
+   "background01": 0.9738,
+   "background02": 0.9671,
+   "background03": 0.9874,
+   "background04": 0.6188,
+   "background05": 0.0
+  },
+  "Fusion - mean term": {
+   "background01": 0.9733,
+   "background02": 0.9769,
+   "background03": 0.9874,
+   "background04": 0.9654,
+   "background05": 0.1117
+  },
+  "Fusion - min term": {
+   "background01": 0.9782,
+   "background02": 0.979,
+   "background03": 0.9874,
+   "background04": 0.9732,
+   "background05": 0.1642
+  },
+  "Fusion - second view": {
+   "background01": 0.9662,
+   "background02": 0.9649,
+   "background03": 0.9875,
+   "background04": 0.4869,
+   "background05": 0.0
+  },
+  "Fusion - stability term": {
+   "background01": 0.9746,
+   "background02": 0.979,
+   "background03": 0.9874,
+   "background04": 0.9701,
+   "background05": 0.0656
+  },
+  "P1 contour": {
+   "background01": 0.9801,
+   "background02": 0.8983,
+   "background03": 0.9825,
+   "background04": 0.5566,
+   "background05": 0.0107
+  },
+  "P2 Hough": {
+   "background01": 0.603,
+   "background02": 0.7644,
+   "background03": 0.5238,
+   "background04": 0.4291,
+   "background05": 0.0252
+  }
+ },
+ "ji90_by_background": {
+  "Fusion (ours)": {
+   "background01": 0.9788,
+   "background02": 1.0,
+   "background03": 1.0,
+   "background04": 0.9688,
+   "background05": 0.0152
+  },
+  "Fusion - area term": {
+   "background01": 0.9788,
+   "background02": 0.9978,
+   "background03": 1.0,
+   "background04": 0.9315,
+   "background05": 0.0
+  },
+  "Fusion - chroma view": {
+   "background01": 0.9767,
+   "background02": 0.9849,
+   "background03": 1.0,
+   "background04": 0.3801,
+   "background05": 0.0
+  },
+  "Fusion - mean term": {
+   "background01": 0.9746,
+   "background02": 0.9978,
+   "background03": 1.0,
+   "background04": 0.9626,
+   "background05": 0.0152
+  },
+  "Fusion - min term": {
+   "background01": 0.9873,
+   "background02": 1.0,
+   "background03": 1.0,
+   "background04": 0.9751,
+   "background05": 0.0152
+  },
+  "Fusion - second view": {
+   "background01": 0.9682,
+   "background02": 0.9827,
+   "background03": 1.0,
+   "background04": 0.2991,
+   "background05": 0.0
+  },
+  "Fusion - stability term": {
+   "background01": 0.9788,
+   "background02": 1.0,
+   "background03": 1.0,
+   "background04": 0.9688,
+   "background05": 0.0152
+  },
+  "P1 contour": {
+   "background01": 0.9809,
+   "background02": 0.9093,
+   "background03": 0.9955,
+   "background04": 0.1776,
+   "background05": 0.0
+  },
+  "P2 Hough": {
+   "background01": 0.1102,
+   "background02": 0.6587,
+   "background03": 0.4062,
+   "background04": 0.1745,
+   "background05": 0.0
+  }
+ },
+ "bootstrap_over_documents_mean_ji": {
+  "fusion minus P1 contour": [
+   0.09462622799618386,
+   0.07419593863680038,
+   0.11867786980269222
+  ],
+  "fusion minus P2 Hough": [
+   0.34827405436292025,
+   0.3090368430444622,
+   0.38691004938693985
+  ],
+  "fusion minus Fusion - min term": [
+   -0.01174649910327227,
+   -0.01601834378482527,
+   -0.007827426220040963
+  ],
+  "fusion minus Fusion - stability term": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fusion minus Fusion - second view": [
+   0.0942323427177176,
+   0.07960255403199018,
+   0.11198518386738726
+  ],
+  "fusion minus Fusion - chroma view": [
+   0.06939504928242461,
+   0.05637191071653671,
+   0.08480261894684175
+  ]
+ }
+}

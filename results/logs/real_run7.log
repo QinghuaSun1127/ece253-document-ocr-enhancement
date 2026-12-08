@@ -1,0 +1,3 @@
+﻿===== smartdoc_tune
+dev frames 859; candidates per frame 22.6; oracle mean JI 0.927; oracle JI>=0.9 0.898
+fusion weights chosen on dev videos: {'w_mean': 0.46666666865348816, 'w_min': 0.2666666805744171, 'w_area': 0.2666666805744171, 'w_stab': 0.0, 'tau': 0.7, 'dev_mean_ji': 0.8722789672117168, 'dev_wrong': 0.033760186263096625}
