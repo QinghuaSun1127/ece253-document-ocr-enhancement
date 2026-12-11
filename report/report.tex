@@ -1,0 +1,927 @@
+% ECE 253 final project report (ICASSP 2027 template, spconf.sty)
+% Build: pdflatex report, bibtex report, pdflatex report, pdflatex report
+% Tables in tables/ and charts in figures/ are written by make_tables.py and make_figures.py from the result files.
+\documentclass{article}
+\usepackage{spconf,amsmath,amssymb,graphicx}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\ours}{$\star$}
+\newcommand{\todo}[1]{\colorbox{yellow}{\textbf{#1}}}
+\setlength{\tabcolsep}{4pt}
+\makeatletter\newcommand{\tablebody}[1]{\@@input #1 }\makeatother  % expandable input, safe inside a tabular
+
+\title{Document Image Enhancement for Smartphone OCR: Shadow Removal, Perspective Rectification, and Low-Light Enhancement}
+
+\name{Qinghua Sun, \quad Ziteng Wang, \quad Wenqi Ye}
+\address{ECE 253 Fundamentals of Digital Image Processing, Fall 2026\\
+Department of Electrical and Computer Engineering, University of California San Diego}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Documents photographed with a hand-held phone are rarely ready for optical character recognition (OCR): the page is
+tilted with respect to the sensor, part of it lies in shadow, or the scene is so dark that noise dominates the image.
+We study how far classical, training-free preprocessing can close this gap in front of a fixed Tesseract engine. Our
+pipeline detects the page, rectifies it with a single homography, enhances low-light input and removes shadows. For
+each of the three artifacts we compare two baselines against one adaptation of our own, and we report results only on
+held-out portions of five public datasets of real photographs. Dividing by an estimated paper background reduces the
+character error rate (CER) of 260 shadowed photos from 48.4\% to 5.7\%, and tying the morphological window to the
+measured text scale does not improve on this. For page detection, fusing contour and Hough-line candidates over three
+image views raises the mean Jaccard index on 1,902 video frames from 0.788 to 0.883. In low light, illumination-map
+enhancement followed by non-local means lifts the SSIM of 115 real image pairs from 0.693 to 0.877; our gain-aware
+denoiser adds only 0.003 at three times the runtime, and on real dark identity-card frames the CER merely drops from
+79.4\% to 72.6\%. When tilt and shadow occur together, the full pipeline brings the CER of 400 real photos from
+31.7\% down to 5.8\%, although neither stage helps when it is applied by itself. Of our three adaptations only
+candidate fusion outperforms its baselines, and we report the other two as negative results.
+\end{abstract}
+
+\begin{keywords}
+Document image enhancement, shadow removal, perspective rectification, low-light enhancement, optical character
+recognition
+\end{keywords}
+
+% =====================================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+For most everyday purposes the phone camera has taken over from the flatbed scanner. Receipts, forms, lecture notes,
+contracts and identity cards are photographed and then passed to OCR so that they can be searched, translated, read
+aloud or entered into a database. The difficulty is that engines such as Tesseract~\cite{smith2007} were designed
+around flat, evenly lit, sharp scans; the Tesseract documentation itself asks the user to rescale, deskew, remove
+borders and correct the illumination before recognition~\cite{tessdoc}. A casual phone photo breaks these assumptions
+in three recurring ways, and these are the subject of this project.
+
+The first is \emph{perspective}. Since the camera is almost never parallel to the page, the page is imaged as a
+general quadrilateral with background around it: text lines converge, the character size drifts across the page, and
+the layout analysis picks up background clutter as text. The second is \emph{shadow}. A hand, the phone itself or a
+nearby object blocks part of the light, and ink in the lit part of the page can end up brighter than paper in the
+shadowed part, so that no single threshold separates ink from paper everywhere. The third is \emph{low light}.
+Indoors or at night the sensor collects few photons, which gives a dark image of low contrast, and any attempt to
+brighten it scales the sensor noise by the same factor as the signal.
+
+These artifacts are costly for recognition. On the real photos used in this work, the unprocessed CER is 31.7\% for
+pages with tilt and shadow and 79.4\% for identity cards filmed in low light, whereas the median page after
+processing reads at about 1\%. Text with error rates of that order is of little use for search or data entry, even
+though a person would read the same photo without effort.
+
+We address the three artifacts as successive stages of one pipeline placed in front of a fixed OCR engine
+(Fig.~\ref{fig:pipeline}). The page is first detected and warped to a flat A4 raster; a low-light stage then
+brightens and denoises; finally a shadow stage divides the image by an estimate of the paper background. We
+deliberately stay with classical methods: none of them needs training data, and the configurations we end up
+recommending run in under a second per stage on a CPU. For each artifact we implement two baselines from the
+literature and add one adaptation of our own, each motivated by a specific weakness of the baselines. For shadow this
+is a morphological window tied to the measured text height, for perspective a fusion of page candidates from two
+detectors and three image views, and for low light a denoiser whose strength follows the local enhancement gain.
+
+Our main findings are as follows. Among the single stages, shadow removal matters most for OCR: on 260 real shadowed
+photos the CER falls from 48.4\% to 5.7\%. Which background estimator is used changes this by only a few tenths of a
+point, and our text-scale window is no better than a fixed one. In page detection, candidate fusion is more reliable
+than either baseline (mean Jaccard index 0.883, compared with 0.788 and 0.534), and the advantage carries through to
+recognition: with the shadow stage held fixed, the CER is 21.4\% with the contour detector, 9.1\% with the Hough
+detector and 5.8\% with fusion. In low light, image quality recovers only if a denoiser follows the enhancement (SSIM
+0.625 without it, 0.877 with it). The gain-aware variant we proposed is statistically better than uniform denoising,
+but by a margin too small to matter in practice, and none of the methods recovers much text from real dark frames.
+Lastly, on photos that are both tilted and shadowed, rectification alone and shadow removal alone each leave the CER
+where it was, while the two together reduce it from 31.7\% to 5.8\%. Every number we report is measured on documents
+that played no part in the choice of parameters, and the code, the data scripts and all result files are public
+(Sec.~\ref{sec:github}).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=2.9mm,
+  box/.style={draw=black!60, rounded corners=1.5pt, minimum height=13.5mm, align=center, inner sep=2.6pt, line width=0.5pt},
+  art/.style={box, fill=orange!16, draw=orange!75!black},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.5pt, draw=black!70}]
+\node[box] (in) {Photo\\[1pt]{\scriptsize tilt, shadow,}\\[-2pt]{\scriptsize low light}};
+\node[art, right=of in] (det) {Page detection\\[1pt]{\scriptsize P1 contour $|$ P2 Hough}\\[-2pt]{\scriptsize $|$ fusion\,\ours}};
+\node[box, right=of det] (warp) {Rectification\\[1pt]{\scriptsize one homography,}\\[-2pt]{\scriptsize A4 at 150 dpi}};
+\node[art, right=of warp] (ll) {Low-light stage\\[1pt]{\scriptsize CLAHE $|$ LIME}\\[-2pt]{\scriptsize + NLM $|$ gain-aware\,\ours}};
+\node[art, right=of ll] (sh) {Shadow stage\\[1pt]{\scriptsize S1 closing $|$ S2 percentile}\\[-2pt]{\scriptsize fixed $|$ text-scale\,\ours}};
+\node[box, right=of sh] (ocr) {Fixed OCR\\[1pt]{\scriptsize Tesseract 5.4}\\[-2pt]{\scriptsize LSTM}};
+\node[box, right=of ocr] (cer) {CER\\[1pt]{\scriptsize against the}\\[-2pt]{\scriptsize true text}};
+\draw[arr] (in) -- (det); \draw[arr] (det) -- (warp); \draw[arr] (warp) -- (ll); \draw[arr] (ll) -- (sh);
+\draw[arr] (sh) -- (ocr); \draw[arr] (ocr) -- (cer);
+\end{tikzpicture}
+\caption{Overview of the pipeline. The shaded boxes correspond to the three artifacts under study, each with two
+baseline methods and one adaptation of ours (\ours). The OCR engine and its configuration are identical for all
+methods.}
+\label{fig:pipeline}
+\end{figure*}
+
+% =====================================================================================================================
+\section{Literature Review}
+\label{sec:review}
+
+\subsection{Shadows and uneven illumination}
+
+\textbf{Classical methods.} Uneven illumination was first dealt with at the binarization step. A global threshold
+such as Otsu's~\cite{otsu1979} breaks down as soon as a shadow shifts the gray levels of paper and ink together,
+which motivated local thresholds computed from window statistics. The best known is due to Sauvola and
+Pietik\"ainen~\cite{sauvola2000}, who set $T = m\,[1 + k\,(s/R - 1)]$ from the local mean $m$ and standard deviation
+$s$; it is still a strong binarization baseline. The alternative is to keep the gray levels and remove the
+illumination itself. If the image is modeled as $I = R\cdot L$, reflectance times illumination, then an estimate of
+the paper background $B\approx L$ yields $R$ by division, which is the shading correction of classical image
+processing~\cite{gonzalez2018}. Methods of this kind differ mainly in how $B$ is obtained. Bako et
+al.~\cite{bako2016} estimate local and global background colors over small blocks and take their ratio as a shadow
+map, Jung et al.~\cite{jung2018} obtain the background by flooding the intensity surface (``water-filling''), and
+Kligler et al.~\cite{kligler2018} lift the image to a 3-D point set and separate text from background by visibility
+detection. The last of these papers also provides the dataset of real shadowed documents used in our experiments.
+
+\textbf{Learning-based methods.} Networks for shadow removal in natural scenes, for instance the stacked conditional
+GANs of Wang et al.~\cite{wang2018stcgan}, detect a shadow mask and then remove the shadow conditioned on it, but
+they are trained on natural scenes and have no notion of text. BEDSR-Net~\cite{lin2020} was the first network built
+for documents, and its design can be read as a learned form of background division: one network predicts the global
+paper color of the page together with an attention map, and a second one, a U-Net generator trained against a
+discriminator, removes the shadow given the photo, the color and the map. Training is adversarial and relies on a
+large synthetic set of shadowed pages. BGShadowNet~\cite{zhang2023bg} replaces the single global color with a
+spatially varying, color-aware background image that is estimated by a separate network and guides a coarse-to-fine
+removal network, which is better suited to pages with colored regions. Li et al.~\cite{li2023} contribute SD7K, a
+large high-resolution collection of real shadowed documents, along with a frequency-aware network that treats the
+low-frequency shadow and the high-frequency text separately. A further line of work handles shadow as one
+degradation among several. DE-GAN~\cite{souibgui2022} formulates document cleanup, binarization, deblurring and
+watermark removal as image-to-image translation with a conditional GAN, and DocRes~\cite{zhang2024docres} trains a
+single network for dewarping, deshadowing, appearance enhancement, deblurring and binarization, with the task
+selected by a prompt. Compared with division, these models keep color and cope better with colored backgrounds; the
+price is paired training data and a GPU.
+
+\subsection{Page detection and rectification}
+
+\textbf{Classical methods.} A flat page seen by a pinhole camera is related to its fronto-parallel view by a
+homography, whose eight degrees of freedom are fixed by the four page corners~\cite{hartley2004}. Rectification
+therefore comes down to locating a quadrilateral, and there are two classical ways of doing so. One works through
+contours: detect edges with the Canny operator~\cite{canny1986}, follow closed contours~\cite{suzuki1985}, reduce
+them to polygons~\cite{douglas1973} and keep the largest one with four sides. This is the recipe found in most
+``document scanner'' tutorials~\cite{learnopencv2022}. The other works through lines: straight segments are extracted
+with the Hough transform~\cite{duda1972,matas2000,opencvhough} and intersected to form candidate quadrilaterals. Page
+detection on hand-held video was benchmarked in the SmartDoc competition at ICDAR 2015~\cite{burie2015}, which covers
+five backgrounds and introduced the Jaccard-index protocol that we adopt.
+
+\textbf{Learning-based methods.} Javed and Shafait~\cite{javed2017} do away with explicit edges and contours and
+regress the corners directly. A first CNN predicts all four corners jointly from the whole image, and a second one
+refines each corner by recursive application to smaller and smaller crops around it. The method runs in real time on
+a mobile CPU. On the SmartDoc videos it is reported to be on par with earlier methods for the simple backgrounds and
+clearly ahead on the complex one, which happens to be the background on which all three of our detectors fail. Zhu
+et al.~\cite{zhu2019} use the same coarse-to-fine idea with regional attention, while
+HoughEncoder~\cite{sheshkus2020} builds Hough transform layers into a segmentation network and so retains the
+straight-line prior of the classical approach inside a learned model. A homography no longer suffices once the page
+is curved or folded. DocUNet~\cite{ma2018} predicts a dense warp with a stacked U-Net; DewarpNet~\cite{das2019} first
+regresses the 3-D shape of the page; Li et al.~\cite{li2019doc} estimate the warp patch by patch and correct the
+illumination with a second network; Das et al.~\cite{das2021} unwarp the page piece by piece; DocTr~\cite{feng2021}
+assigns geometric unwarping and illumination correction to two separate transformers; and
+DocGeoNet~\cite{feng2022geo} brings in the text lines as a second geometric cue. All of these dewarping networks
+depend on large synthetic training sets with ground-truth warps.
+
+\subsection{Low-light enhancement and denoising}
+
+\textbf{Classical methods.} Global histogram equalization stretches the contrast of the whole image at once, adaptive
+equalization does so region by region~\cite{pizer1987}, and CLAHE~\cite{zuiderveld1994} additionally limits the slope
+of the mapping so that noise amplification stays bounded. A different starting point is Retinex
+theory~\cite{land1971}, in which the image is the product of reflectance and illumination. Multiscale
+retinex~\cite{jobson1997} estimates the illumination with Gaussian surrounds, and LIME~\cite{guo2017} estimates one
+illumination value per pixel, initialized with the maximum of the color channels and refined under a structure-aware
+smoothness prior, before dividing it out. All of these methods amplify noise, so in practice a denoiser follows.
+Non-local means (NLM)~\cite{buades2005} averages pixels whose surrounding patches look alike, and
+BM3D~\cite{dabov2007} filters stacks of similar patches jointly in a transform domain. At the sensor the noise is
+signal dependent, and it is usually modeled as Poisson plus Gaussian~\cite{foi2008}.
+
+\textbf{Learning-based methods.} An early example is LLNet~\cite{lore2017}, a stacked denoising autoencoder that
+brightens and denoises patches after training on synthetically darkened images. RetinexNet~\cite{wei2018} goes a step
+further and learns the retinex decomposition itself. Its decomposition network splits an image into reflectance and
+illumination under the constraint that a low-light photo and the normal-light photo of the same scene share one
+reflectance; an enhancement network then brightens the illumination, and the reflectance is denoised before the two
+are recombined. This mirrors the illumination-map route that we follow (estimate, divide, denoise), and the same
+paper released the LOL pairs on which we evaluate. KinD~\cite{zhang2019kind} adds a learned restoration of the
+reflectance and an adjustable light level, and Retinexformer~\cite{cai2023} folds the decomposition into a one-stage
+transformer whose attention is guided by the illumination. Chen et al.~\cite{chen2018} learn the entire raw-to-RGB
+pipeline for extreme low light. Several methods avoid paired data altogether: Zero-DCE~\cite{guo2020} predicts the
+per-pixel parameters of an iteratively applied brightening curve and is trained with losses that need no reference
+image, EnlightenGAN~\cite{jiang2021} trains a GAN on unpaired photos, and SCI~\cite{ma2022sci} learns a lightweight
+self-calibrated illumination estimator. For the noise that remains after brightening, DnCNN~\cite{zhang2017} is the
+standard learned denoiser, with Restormer~\cite{zamir2022} as a more recent transformer for general restoration.
+
+\subsection{Methods selected for this study}
+\label{sec:selected}
+
+We select two methods per artifact and describe them here in the form in which we implemented them; our own
+adaptations follow in Sec.~\ref{sec:approach}. All six are training-free, for three reasons. None of the datasets
+that come with ground-truth text is large enough to train on. The pipeline is meant to run on a phone-class CPU. And
+classical methods expose their parameters, which is exactly where our adaptations intervene. The learning-based
+methods reviewed above are therefore not part of the evaluation. The learned counterparts closest to our choices are
+BEDSR-Net~\cite{lin2020} (estimate the paper background, then correct each pixel), the corner network of Javed and
+Shafait~\cite{javed2017} (find four corners) and RetinexNet~\cite{wei2018} (decompose, brighten, denoise); comparing
+against them under our protocol is the first extension we would pursue (Sec.~\ref{sec:summary}).
+
+\textbf{Shadow: S1, background by closing.} Since text is dark and thin, a grayscale closing with a structuring
+element wider than the strokes fills every ink pixel with the level of the surrounding paper. For an elliptical
+element $b_w$ of diameter $w$,
+\begin{equation}
+B = G \ast \big[(I \oplus b_w) \ominus b_w\big], \qquad
+J = \min\!\Big(1,\ \frac{c\,I}{\max(B,\epsilon)}\Big),
+\label{eq:s1}
+\end{equation}
+where $G$ is a box filter of size $w/2$ that smooths out the blockiness of the closing, $c=0.95$ is the target paper
+level and $\epsilon=0.05$ guards the division. This leaves $w$ as the only parameter. If it is too small, thick
+strokes leak into $B$ and are erased by the division; if it is too large, $B$ can no longer track a sharp shadow
+edge.
+
+\textbf{Shadow: S2, background by local percentile.} This variant is in the spirit of the block-wise background
+estimates of Bako et al.~\cite{bako2016}. The image is cut into half-overlapping tiles of side $t$, and the 90th
+percentile of each tile serves as its paper level, which is safe because text covers well under half of a tile. The
+tile values are interpolated bilinearly to full resolution, and the division proceeds as in~\eqref{eq:s1}. As a third
+point of reference we binarize with Sauvola's threshold~\cite{sauvola2000} ($k=0.2$), which deals with the shadow
+implicitly.
+
+\textbf{Perspective: P1, contour quadrilateral.} We follow~\cite{learnopencv2022}. Text is suppressed with a closing
+and the image is smoothed; Canny edges are detected and dilated; the convex hulls of the largest contours are each
+approximated with the Douglas--Peucker algorithm at a tolerance of 2 to 5\% of the perimeter; and the largest valid
+convex quadrilateral is taken as the page. P1 is fast, and it is exact whenever the page boundary forms one closed
+contour. It fails when the boundary is interrupted by low contrast or occlusion, or when it merges with another
+object.
+
+\textbf{Perspective: P2, Hough quadrilateral.} Segments are detected with the probabilistic Hough
+transform~\cite{matas2000} and collinear ones are merged. The strongest ten lines are split into two orientation
+groups, every pair of lines from one group is combined with every pair from the other, and the resulting
+quadrilaterals are ranked by the edge support along their perimeter. Because each side needs only a partial segment,
+P2 tolerates a broken boundary. Its weakness is the opposite one: straight lines in the background, such as table
+edges or floor tiles, give rise to wrong quadrilaterals.
+
+\textbf{Low light: CLAHE and a LIME-style illumination map.} CLAHE is applied to the luminance channel with
+$8\times 8$ tiles, and the clip limit is its parameter. For the second method we follow~\cite{guo2017} in
+initializing the map with the maximum over the color channels, $T_0(\mathbf{x}) = \max_c I_c(\mathbf{x})$, but we
+replace LIME's optimization with a refinement that suits documents: a $9\times 9$ closing removes the text from the
+map and a wide Gaussian smooths it. This simplified variant is what ``LIME'' denotes in our tables and figures. The
+enhanced luminance is
+\begin{equation}
+J = \frac{Y}{T^{\gamma} + 0.02},
+\label{eq:lime}
+\end{equation}
+where $\gamma<1$ controls the strength. Either method is followed by non-local means~\cite{buades2005} on the
+enhanced image with filter strength $h = k\,\hat\sigma$, the noise level $\hat\sigma$ being estimated from the finest
+wavelet coefficients through the median absolute deviation~\cite{donoho1994}.
+
+% =====================================================================================================================
+\section{Artifacts and Data Collection}
+\label{sec:data}
+
+\subsection{The three artifacts and their effect on OCR}
+
+\textbf{Perspective.} A point $\mathbf{x}$ on the page is imaged at $\mathbf{x}'\sim H\mathbf{x}$, where $H$ is a
+$3\times3$ homography. Tesseract's layout analysis expects horizontal text lines of constant height. Under
+perspective the lines converge and the character height changes along each line, and on top of that the desk around
+the page produces false text regions. For the real SmartDoc-QA photos the CER without processing is 19.6\% in frontal
+views and 39.8\% in tilted ones. Our simulated captures, in which everything else is held fixed, show the dependence
+more cleanly: 8.9\% for a frontal photo, 32.4\% at $25^\circ$ of tilt and 55.2\% at $45^\circ$.
+
+\textbf{Shadow.} In the model $I = R\cdot L$, a cast shadow lowers $L$ over part of the page, often by a factor
+larger than the contrast between ink and paper. Tesseract binarizes internally, with the consequence that a shadowed
+region either turns black as a whole or loses its text. On the real SmartDoc-QA photos, once the page has been
+rectified, the CER is 6.9\% under even light and 48.4\% under the three shadow conditions.
+
+\textbf{Low light.} The number of photo-electrons at a pixel follows a Poisson distribution, to which read noise is
+added. To bring a dark capture $z$ to normal brightness it has to be multiplied by a gain $g$, and the noise standard
+deviation grows by the same factor. Low light is therefore two problems in sequence: low contrast first, and strong
+noise once the contrast has been fixed. Real captures add a third problem that none of our methods addresses, namely
+the blur caused by a long exposure on a hand-held camera. In the MIDV-2019 low-light clips the median gray level of a
+frame is 8 of 255, and the field CER is 79.4\%, against 38.1\% for the same cards in normal light.
+
+\subsection{Data}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/photo_dataset.jpg}
+\caption{One example image from each of the five public datasets of real photos used in this work.}
+\label{fig:data}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Datasets. Each one is split by document into a development part, on which all parameters are chosen, and a
+held-out part that is used only for the reported results.}
+\label{tab:data}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Dataset & Real photos of & Ground truth & Used for & Development & Held out \\
+\midrule
+SmartDoc 2015~\cite{burie2015} & A4 pages on 5 desks, video & Page corners & Page detection & 60 videos & 90 videos, 1,902 frames \\
+SmartDoc-QA~\cite{nayef2015} & Pages, 5 lightings, 2 phones & Full transcript & Shadow, full pipeline & 10 documents & 10 documents, 400 photos \\
+Kligler et al.~\cite{kligler2018} & Pages under hard shadows & Shadow-free photo & Shadow & 13 documents & 12 documents, 156 photos \\
+LOL~\cite{wei2018} & Indoor scenes in low light & Normal-light photo & Low light & 60 pairs & 115 pairs \\
+MIDV-2019~\cite{bulatov2020} & Hand-held identity cards & Corners, field text & Low light, detection & 8 card types & 12 card types, 465 frames \\
+\midrule
+Simulated (ours) & Rendered pages, 12 captures & Transcript, corners & All three artifacts & 12 pages & 12 pages, 144 images \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Change from the proposal.} Our proposal foresaw a capture set of our own, 24 printed pages each photographed
+12 times under controlled tilt, shadow and light. We did not complete this capture. We started with a rendered
+simulation of the same design, and when the feedback pointed out that simulated artifacts are not sufficient
+evidence, we moved all main experiments to public datasets of photos taken with real hand-held devices. A side
+benefit of public data is that anyone can reproduce every number in this report from the cited sources. The drawback
+is that no single dataset has all three artifacts together with ground-truth text, so each artifact is evaluated on
+whichever dataset provides the right ground truth for it (Table~\ref{tab:data}, Fig.~\ref{fig:data}).
+
+\textbf{SmartDoc 2015, Challenge 1}~\cite{burie2015} consists of videos of A4 pages lying on five backgrounds, filmed
+with a hand-held tablet and annotated with the page corners in every frame. On backgrounds 1 to 3 the page stands out
+clearly from the desk. Background 4 is a light desk that offers little contrast to the paper, and background 5 is a
+cluttered desk on which the page rests on other white sheets, under a cable and some pens. We evaluate on every 8th
+frame of the held-out videos.
+
+\textbf{SmartDoc-QA}~\cite{nayef2015} contains photos of printed pages taken with two phones under five lighting
+conditions (L1 and L2 with even light, L3 to L5 with cast shadows) and from several camera angles, together with a
+full transcript. Because real tilt, real shadow and the true text coincide in the same photo, this is our main
+dataset. We use the 20 A4 documents, of which ten are modern documents and ten are old administrative letters, and
+leave out the receipts and the photos with added blur.
+
+\textbf{Kligler et al.}~\cite{kligler2018} provide pages under hard cast shadows, each paired with a shadow-free
+photo of the same page, so that PSNR and SSIM can be computed. Transcripts are not available. For the CER we
+therefore resort to a pseudo-transcript, the OCR output of the shadow-free photo, and only for the 75 held-out photos
+on which that output is long and mostly alphabetic.
+
+\textbf{LOL}~\cite{wei2018} is a set of low- and normal-light photo pairs of indoor scenes. These images are not
+documents; we include them because they offer real sensor noise together with a real reference, which is what PSNR
+and SSIM require.
+
+\textbf{MIDV-2019}~\cite{bulatov2020} contains hand-held video clips of identity cards, some recorded in very low
+light and others under strong projective distortion, with corner annotations and the true content of each text
+field. It is the only dataset here that combines real low light with true text. We use 20 of its 50 card types.
+
+\textbf{Simulated set.} We keep our simulation for the one case that no public dataset covers, all three artifacts
+in a single image. It comprises 24 rendered A4 pages of public-domain text, each captured 12 times through a
+projective camera model with shadow masks and Poisson--Gaussian sensor noise. Its use is limited to that case and to
+the question of stage order.
+
+% =====================================================================================================================
+\section{Approach}
+\label{sec:approach}
+
+\subsection{Pipeline and order of the stages}
+
+The order of the stages in Fig.~\ref{fig:pipeline} is a design decision in its own right. \emph{Rectification comes
+first} because both later stages rely on statistics of the page. Once the desk has been cropped away, it no longer
+disturbs the background estimate or the illumination map, and the text has a known scale (A4 at 150 dpi,
+$1240\times1754$ pixels). We detect the page on a copy reduced to 800 pixels on the long side and warp the
+full-resolution photo once with bicubic interpolation, so that the text is resampled a single time; if no page is
+found, the photo is passed on unchanged. \emph{The low-light stage precedes the shadow stage} for two reasons:
+dividing by the background amplifies the noise inside the shadow, and a closing computed on a noisy image is biased
+toward the noise peaks. The simulated set bears this order out (Sec.~\ref{sec:combined}). Finally, the low-light
+stage measures its own median gain and leaves the image untouched when that gain is below 1.25, which allows it to
+stay switched on for well-lit photos.
+
+\subsection{Shadow stage: text-scale window (ours)}
+
+Ideally the window $w$ in~\eqref{eq:s1} is slightly larger than the thickest stroke, which makes the right value a
+function of how large the text appears in the image. Our adaptation measures the text height and derives the window
+from it. We binarize the image with an adaptive mean threshold, keep the connected components that have the shape of
+characters (height 6 to 120 pixels, bounded aspect ratio and fill), and take the median component height $\hat h$.
+The window is then
+\begin{equation}
+w = \mathrm{clip}\big(\alpha\,\hat h,\ w_{\min},\ w_{\max}\big),
+\end{equation}
+so that a single parameter $\alpha$ takes the place of $w$. The tile size of S2 is set by the same rule, and when
+fewer than 30 components are found we fall back to the fixed window.
+
+\subsection{Perspective stage: candidate fusion (ours)}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=3.2mm,
+  box/.style={draw=black!60, rounded corners=1.5pt, minimum height=6.5mm, align=center, inner sep=2.5pt, line width=0.5pt},
+  wide/.style={box, minimum width=80mm},
+  art/.style={wide, fill=orange!16, draw=orange!75!black},
+  arr/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, draw=black!70}]
+\node[box, minimum width=25mm] (v2) {normalized gray};
+\node[box, minimum width=25mm, left=2.5mm of v2] (v1) {gray};
+\node[box, minimum width=25mm, right=2.5mm of v2] (v3) {chroma};
+\node[box, minimum width=44mm, above=of v2] (in) {photo, long side 800 pixels};
+\node[wide, below=of v2] (ed) {each view: closing to suppress text, Sobel gradient,\\ Canny with a percentile threshold};
+\node[wide, below=of ed] (ca) {each view: P1 contour quadrilaterals\\ and P2 Hough quadrilaterals};
+\node[art, below=of ca] (sc) {pool all candidates $q$; score $s(q)$ from\\ side support and area, Eq.~(\ref{eq:score})};
+\node[art, below=of sc] (th) {take the best; accept if $s \ge \tau \sum_i w_i$, otherwise ``no page''};
+\node[wide, below=of th] (wp) {sub-pixel corners, homography, one bicubic warp to A4};
+\draw[arr] (in) -- (v2); \draw[arr] (in.south) ++(0,-1.6mm) -| (v1.north); \draw[arr] (in.south) ++(0,-1.6mm) -| (v3.north);
+\draw[arr] (v2) -- (ed); \draw[arr] (v1.south) -- (v1.south |- ed.north); \draw[arr] (v3.south) -- (v3.south |- ed.north);
+\draw[arr] (ed) -- (ca); \draw[arr] (ca) -- (sc); \draw[arr] (sc) -- (th); \draw[arr] (th) -- (wp);
+\end{tikzpicture}
+\caption{Page detection by candidate fusion. The shaded boxes mark what we add to the baselines.}
+\label{fig:fusion}
+\end{figure}
+
+P1 and P2 fail under different conditions, yet each of them commits to its own first-ranked quadrilateral. Our
+detector (Fig.~\ref{fig:fusion}) instead retains the candidates of both, generates them on three views of the image,
+and leaves the decision to one common score.
+
+\emph{Views.} The first view is the plain gray image. The second is a contrast-normalized gray image (a gamma lift
+driven by the median, followed by CLAHE), which brings back page edges in dark frames. The third is a chroma image,
+$\max(R,G,B)-\min(R,G,B)$. White paper carries no chroma, so a page on a lightly colored desk stands out in this view
+even if the two are equally bright.
+
+\emph{Edges.} In every view the text is first removed with a $7\times7$ closing. The Canny thresholds are then
+derived from the image itself: the high threshold is the 97.5th percentile of the gradient magnitude, with a floor of
+16, and the low threshold is 0.4 times the high one.
+
+\emph{Score.} Each view contributes up to five P1 and eight P2 candidates. For a candidate $q$, let $e_i(q)$ denote
+the fraction of 60 points sampled along side $i$ (corners excluded) that fall on the union of the dilated edge maps,
+and let $a(q)\in[0,1]$ penalize areas that are implausibly small or fill the frame. The score is
+\begin{equation}
+s(q) = w_{\text{mean}}\,\tfrac14\!\sum_{i=1}^{4} e_i(q) \;+\; w_{\min}\,\min_i e_i(q) \;+\; w_{\text{area}}\,a(q).
+\label{eq:score}
+\end{equation}
+The minimum term requires support on all four sides, and it is this term that rejects a quadrilateral assembled from
+three page sides and one desk edge. We accept the best candidate if its score reaches a fraction $\tau$ of the
+maximum and otherwise report that no page was found. For OCR this is the preferable way to fail, since the photo is
+then passed through whole. The weights and $\tau$ come from a grid search on the development videos. Our first design
+had a fourth term that rewarded agreement between views, but the search set its weight to zero and we dropped it.
+
+\emph{Disclosure.} We revised the detector twice after inspecting failures on held-out videos: percentile thresholds
+replaced fixed ones, and the chroma view was added. Both revisions were designed and tuned on development videos
+only. The decision to revise, however, was informed by held-out data, and the reported gain of fusion should be
+regarded as mildly optimistic for that reason.
+
+\subsection{Low-light stage: gain-aware non-local means (ours)}
+
+The enhancement in~\eqref{eq:lime} applies to each pixel a gain $g(\mathbf{x}) = J(\mathbf{x})/Y(\mathbf{x})$ that
+varies over the image, being large in the dark regions and close to one in the bright ones. The noise after
+enhancement is consequently non-uniform, whereas NLM uses one strength $h$ everywhere, and a value that cleans the
+dark regions will blur text in the bright ones. Our adaptation runs NLM twice, once with a weak strength
+$k_{\text{weak}}\hat\sigma$ and once with a strong strength $k_{\text{strong}}\hat\sigma$, and blends the two outputs
+pixel by pixel:
+\begin{equation}
+\begin{aligned}
+J_D &= (1-\beta)\,J_{\text{weak}} + \beta\,J_{\text{strong}},\\
+\beta &= (1-e)\cdot \mathrm{clip}\Big(\frac{\bar g - 1}{g_0 - 1},\,0,\,1\Big).
+\end{aligned}
+\end{equation}
+Here $\bar g$ is the gain after smoothing with a Gaussian ($\sigma=3$), $g_0$ is the gain at which the strong filter
+takes over completely, and $e\in[0,1]$ is a dilated edge map that shields character strokes from the strong filter.
+As an ablation we also apply NLM \emph{before} the enhancement.
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+
+\textbf{OCR and CER.} The same Tesseract 5.4 LSTM engine follows every method, in a single configuration (English,
+automatic page segmentation, 150 dpi). Our primary metric is
+$\text{CER} = 100\cdot\min\!\big(1,\ d(\hat y, y)/|y|\big)$, where $d$ is the Levenshtein
+distance~\cite{levenshtein1966} between the recognized text $\hat y$ and the true text $y$ after white space has been
+collapsed. On MIDV-2019 the CER is computed over the template text fields of the card, and a card that is not found
+counts as 100\%.
+
+\textbf{Geometry.} We score page detection by the Jaccard index (JI) of the detected and the true quadrilateral,
+measured in the page plane as in~\cite{burie2015}, with a score of 0 for a frame without a detection. In addition we
+report the share of frames with $\text{JI}\ge0.9$, with a \emph{wrong} detection ($\text{JI}<0.5$) and with
+\emph{none}.
+
+\textbf{Image quality.} PSNR and SSIM~\cite{wang2004} are computed against the shadow-free or normal-light photo of
+the same scene. Beforehand we fit the intensities with a global least-squares affine map, so that a method is neither
+rewarded nor penalized merely for a different overall brightness.
+
+{\sloppy\textbf{Implementation.} Everything is implemented in Python 3.12 with NumPy, OpenCV 5.1 and scikit-image
+0.26. The contour detector builds on \texttt{findContours} and \texttt{approxPolyDP}; the Hough detector uses
+\texttt{HoughLinesP} with a resolution of one pixel and one degree, a vote threshold of 50 and a maximum gap of 2\%
+of the image side. Corners are refined with \texttt{cornerSubPix} before the page is warped with
+\texttt{warpPerspective}. For NLM we use OpenCV's \texttt{fastNlMeansDenoising} with $5\times5$ patches and a
+$15\times15$ search window; the noise level is obtained from \texttt{estimate\_sigma} and the Sauvola threshold from
+\texttt{threshold\_sauvola}, both in scikit-image. OCR is called through \texttt{pytesseract} with the options
+\texttt{--oem 1}, \texttt{--psm 3}, \texttt{--dpi 150} and \texttt{-l eng}.\par}
+
+\textbf{Parameters and statistics.} All parameters (Table~\ref{tab:params}) are set by grid search on the
+development part of the respective dataset. Differences between methods are reported with 95\% confidence intervals
+from a paired bootstrap~\cite{efron1993} with 10,000 resamples, drawn over documents and not over photos. Runtime
+refers to the preprocessing time per image, without OCR, measured on a desktop CPU (AMD Ryzen 9 9900X) while 20
+evaluation processes ran in parallel; it is meant for comparing methods and should not be read as an absolute
+figure.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Parameters chosen on development data.}
+\label{tab:params}
+\begin{tabular}{@{}p{23mm}>{\raggedright\arraybackslash}p{59mm}@{}}
+\toprule
+Stage, dataset & Chosen values \\
+\midrule
+Shadow, Kligler & S1 $w{=}131$, $\alpha{=}6$; S2 $t{=}64$, $\alpha{=}4$; Sauvola $w{=}25$ \\
+Shadow, SmartDoc-QA & S1 $w{=}61$, $\alpha{=}1$; S2 $t{=}16$, $\alpha{=}1$; Sauvola $w{=}41$ \\
+Edges, SmartDoc & percentile 97.5, floor 16 \\
+Fusion, SmartDoc & $w_{\text{mean}}{=}0.47$, $w_{\min}{=}0.27$, $w_{\text{area}}{=}0.27$, $\tau{=}0.7$ \\
+Low light, LOL & clip limit 1.0; $\gamma{=}0.4$; $k{=}1.2$; $k_{\text{weak}}{=}1.0$, $k_{\text{strong}}{=}2.4$, $g_0{=}4$ \\
+Low light, MIDV & clip limit 1.0; $\gamma{=}0.8$; $k{=}3.2$; $k_{\text{weak}}{=}1.0$, $k_{\text{strong}}{=}4.0$, $g_0{=}2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================================
+\section{Experimental Results and Discussion}
+\label{sec:results}
+
+All results in this section are obtained on held-out documents. In the tables, \ours{} marks our adaptations.
+
+\subsection{Shadow removal}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/photo_shadow.jpg}
+\caption{A SmartDoc-QA photo with a real cast shadow, the rectified page, and the output of S1. The shadow pattern is
+removed except for a faint trace at the sharpest shadow edges.}
+\label{fig:shadow}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Shadow stage on SmartDoc-QA (400 held-out photos, pages rectified by fusion). CER in \% by lighting condition
+(L1, L2: even light; L3 to L5: shadow), mean and median over all photos, and mean time in seconds.}
+\label{tab:sdqa-shadow}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Shadow stage & L1 & L2 & L3 & L4 & L5 & All & Med. & Time \\
+\midrule
+\tablebody{tables/sdqa_shadow.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/chart_shadow_light.pdf}
+\caption{CER on SmartDoc-QA by lighting condition, without and with the shadow stage (S1). The entire gain is made
+under the three shadow conditions.}
+\label{fig:shadow-light}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Shadow stage on the Kligler set (156 held-out photos, no rectification). PSNR and SSIM against the shadow-free
+photo; CER in \% against a pseudo-transcript on the 75 photos that have one.}
+\label{tab:kligler}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & SSIM & PSNR (dB) & CER & Time (s) \\
+\midrule
+\tablebody{tables/kligler.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sdqa-shadow} and Fig.~\ref{fig:shadow-light} summarize the effect on OCR. Without a shadow stage the
+rectified pages have a mean CER of 33.9\%, nearly all of which is due to the shadow conditions: 59.8\%, 40.3\% and
+29.0\% for L3 to L5, compared with 6.3\% and 7.0\% under even light. Every method we tested closes this gap. After S1
+the CER under shadow (5.7\% over the 260 photos) is as low as it is under even light (5.9\%); Fig.~\ref{fig:shadow}
+shows a typical case.
+
+The differences among the methods are minor. S1, S2 and their text-scale versions all lie between 5.7\% and 6.0\%,
+and Sauvola binarization at 6.4\% is not significantly worse than S1 (difference 0.6 points, 95\% interval $-0.1$ to
+1.4). The methods differ more in cost than in accuracy: our implementation of S2 takes about 3~s per page, S1 only
+0.35~s.
+
+\textbf{Text-scale window.} Our adaptation does not help. For S1 the fixed window gives 5.8\% and the text-scale
+window 6.0\%, a difference of $-0.2$ points with a 95\% interval of $-1.1$ to 0.3. For S2 the text-scale version is
+ahead by 0.1 points (interval $-0.04$ to 0.28). On the Kligler set (Table~\ref{tab:kligler}), where image quality can
+be measured, the fixed window is in fact the better choice. Letting the window follow the text height costs S1 0.008
+in SSIM (interval 0.001 to 0.021) and 1.1~dB in PSNR (0.2 to 2.0), and S2 with the text-scale tile is 9.5 CER points
+worse than with the fixed tile (0.5 to 25.4). We see two reasons for this. Inside the pipeline, rectification has
+already taken out the variation that the adaptation was meant to absorb: all rectified pages share one resolution,
+the text height hardly varies, and a single window fits every page. Beyond that, the best window turns out to depend
+less on the text height than on the largest dark element on the page. The Kligler pages contain thick marker
+handwriting and drawings, for which the development data selected a large fixed window (131 pixels), and a window
+tied to the median character height is simply too small for the largest strokes.
+
+Two limitations are common to all background-division methods. They operate on luminance and discard color, and they
+treat any dark region wider than the window, such as a photograph or a filled table cell, as shadow and brighten it.
+
+\subsection{Page detection and rectification}
+\label{sec:detres}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Page detection on SmartDoc 2015 (1,902 held-out frames, 90 videos). Mean Jaccard index, share of frames in \%
+with JI $\ge 0.9$, with a wrong page (JI $<0.5$) and with no detection, and mean time in seconds. Lower block:
+ablations of the fusion detector.}
+\label{tab:smartdoc}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & JI & $\ge$0.9 & Wrong & None & Time \\
+\midrule
+\tablebody{tables/smartdoc.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/chart_perspective.pdf}
+\caption{Mean Jaccard index on SmartDoc 2015 by background. Fusion matches or exceeds the better baseline on
+backgrounds 1 to 3 and solves the low-contrast desk (background 4); on the cluttered desk (background 5) it fails
+together with both baselines.}
+\label{fig:persp-bg}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/photo_perspective.jpg}
+\caption{Detected pages. On desk 2 the Hough detector (P2) assembles a quadrilateral from the table edge. On desk 5
+all methods fail: the page lies on other white sheets and is crossed by a cable.}
+\label{fig:persp-ex}
+\end{figure}
+
+The main result is given in Table~\ref{tab:smartdoc}. Fusion attains a mean JI of 0.883, compared with 0.788 for the
+contour detector and 0.534 for the Hough detector; the gain is 0.095 over P1 (95\% interval 0.074 to 0.119) and 0.348
+over P2 (0.309 to 0.387). It also commits fewer of the errors that hurt most, returning a wrong quadrilateral in
+3.0\% of the frames where the baselines do so in 9.2\% and 33.4\%. The price is runtime, 0.21~s instead of 0.07~s,
+because candidates are generated on three views.
+
+Fig.~\ref{fig:persp-bg} breaks the result down by background. On backgrounds 1 to 3, P1 already performs well and
+fusion matches or exceeds it, whereas P2 is misled by the straight edges of the tables (Fig.~\ref{fig:persp-ex}). The
+gain is made on background 4, the light desk with little brightness contrast to the paper, where P1 reaches 0.56 and
+fusion 0.97. Background 5 defeats all three methods (0.01, 0.03 and 0.07).
+
+\textbf{Ablation.} In the lower block of Table~\ref{tab:smartdoc} we remove one component at a time. Most of the gain
+is carried by the views. Restricted to the gray view, fusion of P1 and P2 candidates reaches 0.789, which is the
+level of P1, and without the chroma view it reaches 0.814; on background 4 the chroma view alone lifts the JI from
+0.62 to 0.97. Of the score terms, the area term contributes 0.012. The minimum term is the more interesting case.
+Removing it \emph{raises} the mean JI to 0.895 (difference 0.012, interval 0.008 to 0.016), but at the same time
+doubles the wrong detections from 3.0\% to 6.0\%: the detector now answers on frames where it would otherwise have
+reported no page, and it is right on some of them and wrong on others. We keep the term, because a wrong
+quadrilateral removes more text from the OCR input than a missing detection does; in the latter case the whole photo
+is still recognized.
+
+\textbf{MIDV-2019.} On the identity cards the picture is mixed (Table~\ref{tab:midv-detect}). In the low-light clips
+fusion (0.908) and P2 (0.913) are equal within the interval ($-0.056$ to 0.039), and both are far ahead of P1 in the
+share of accurate detections. The normalized-gray view is what matters here, as fusion restricted to the gray view
+reaches only 0.736. In the clips with strong projective distortion none of the methods is reliable: fusion reaches
+0.489, the same as P1 and 0.093 above P2 (0.027 to 0.167). These cards are held in a hand in front of a changing
+background, which is not the page-on-a-desk situation that all three detectors were designed around.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Page detection on MIDV-2019 (465 held-out frames): mean JI and share of frames in \% with JI $\ge 0.9$ and
+with a wrong card, for the low-light clips (237 frames) and the strong-tilt clips in normal light (228 frames).}
+\label{tab:midv-detect}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Low light} & \multicolumn{3}{c}{Strong tilt} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & JI & $\ge$0.9 & Wrong & JI & $\ge$0.9 & Wrong \\
+\midrule
+\tablebody{tables/midv_detect.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Low-light enhancement}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Low-light stage. LOL: 115 held-out pairs, SSIM, PSNR in dB and mean time in seconds. MIDV-2019: field CER in
+\% with the true card corners, for the low-light frames (237) and the normal-light frames (228).}
+\label{tab:lowlight}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{LOL} & \multicolumn{2}{c}{MIDV CER} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Method & SSIM & PSNR & Time & Low & Normal \\
+\midrule
+\tablebody{tables/lowlight.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/chart_lowlight.pdf}
+\caption{Image quality against runtime on LOL. Going from no denoising to NLM is a large step; going from uniform to
+gain-aware NLM is a small one and costs three times the runtime.}
+\label{fig:lowlight-chart}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/photo_lowlight.jpg}
+\caption{Top: a LOL pair. LIME alone reveals the scene along with its noise, which NLM then removes. Bottom: a
+MIDV-2019 low-light frame. After rectification and enhancement the text is bright but blurred, and OCR still fails.}
+\label{fig:lowlight-ex}
+\end{figure*}
+
+\textbf{Image quality.} As Table~\ref{tab:lowlight} and Fig.~\ref{fig:lowlight-chart} show, brightening by itself
+makes the image \emph{worse} in terms of SSIM. The dark input scores 0.693 (after the affine fit), CLAHE 0.648 and
+LIME 0.625, since the noise is amplified along with the signal (Fig.~\ref{fig:lowlight-ex}, top). A denoiser after
+the enhancement reverses this. LIME with NLM reaches 0.877 and 27.76~dB, which is 0.252 above LIME alone (95\%
+interval 0.232 to 0.273). Of the two enhancers LIME is the better one (0.877 against 0.845 for CLAHE with NLM), and
+CLAHE even pushes the PSNR below that of the input. The order of the two operations matters as well: denoising before
+the enhancement gives only 0.839, because whatever noise the filter leaves in the dark image is amplified by the gain
+that follows.
+
+\textbf{Gain-aware denoising.} The gain-aware denoiser reaches 0.880 SSIM and 27.82~dB. Its advantage over uniform
+NLM is consistent, $+0.003$ SSIM (interval 0.002 to 0.004) and $+0.06$~dB (0.05 to 0.08), yet it cannot be seen in
+the images, and it requires two NLM passes (0.92~s against 0.31~s). The explanation lies in the data. The LOL scenes
+are dark throughout, so the gain varies little over the image and a single strength is already close to the best
+choice at every pixel.
+
+\textbf{OCR on real low-light frames.} In terms of recognized text the gain is modest. On the MIDV-2019 low-light
+frames the field CER is 79.4\% without processing and 72.6\% with LIME and NLM, a reduction of 6.8 points (interval
+3.9 to 9.8). The gain-aware version gives 72.5\%, which is the same within the interval ($-0.7$ to 1.0). Since the
+same card types read at 38.1\% in normal light, most of the loss caused by low light is not recovered. The bottom row
+of Fig.~\ref{fig:lowlight-ex} points to the reason. The frames are blurred, which we attribute to the long exposure
+of a hand-held camera, and neither brightening nor denoising can restore blurred strokes. Our simulated set, which
+models noise but not blur, had predicted a recovery from 100\% to 4.0\% CER at 5~lux. For this artifact the
+simulation was thus far too optimistic, which in hindsight supports the decision to move the evaluation to real data.
+
+\subsection{Combined artifacts}
+\label{sec:combined}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/photo_combined.jpg}
+\caption{A SmartDoc-QA photo with tilt and shadow, after rectification, and after rectification followed by S1.}
+\label{fig:combined-ex}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Tilt and shadow together: SmartDoc-QA, 400 held-out photos, automatic page detection. Mean CER in \% for the
+140 photos in even light, the 260 with shadow, and all; median over all; mean time in seconds.}
+\label{tab:combined}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pipeline & Even & Shad. & All & Med. & Time \\
+\midrule
+\tablebody{tables/sdqa_combined.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/chart_combined.pdf}
+\caption{Mean CER on SmartDoc-QA for partial and full pipelines.}
+\label{fig:combined-chart}
+\end{figure}
+
+\textbf{Tilt and shadow in real photos.} The end-to-end result on SmartDoc-QA is given in Table~\ref{tab:combined}
+and Fig.~\ref{fig:combined-chart}, with an example in Fig.~\ref{fig:combined-ex}.
+
+\emph{Single stages.} Applied alone, neither stage reduces the CER. The unprocessed photos read at 31.7\%.
+Rectification alone gives 33.9\%, as it helps the evenly lit photos (27.5\% to 6.9\%) but hurts the shadowed ones
+(33.9\% to 48.4\%), and shadow removal alone gives 33.6\%. Applied together, the two stages give 5.8\%, a reduction
+of 25.9 points (95\% interval 19.4 to 33.3), with a median of 1.1\%. The stages evidently depend on each other: the
+shadow stage needs an isolated page, and the rectified page needs its shadow removed, before the OCR engine can
+benefit from either.
+
+\emph{Effect of the detector.} The detection results of Sec.~\ref{sec:detres} carry over to OCR. With the shadow
+stage unchanged, the CER is 21.4\% with P1, 9.1\% with P2 and 5.8\% with fusion. P1 breaks down under lighting
+condition L3 (55.5\%), in which the shadow pattern crosses the page boundary and interrupts its contour. P2 and
+fusion need only partial support on each side and are not affected.
+
+\emph{Low-light stage on well-lit photos.} Since these photos are not dark, the only question here is whether the
+low-light stage does harm when it is left switched on. It does not. With the stage inserted, the CER is 5.7\% in
+either order of the two enhancement stages, and the difference to the pipeline without it is 0.03 points ($-0.05$ to
+0.11). Used without the shadow stage, the low-light stage does not remove shadows (21.5\%). Switching on all three of
+our adaptations gives 6.1\%. The pipeline we recommend is therefore fusion detection combined with the baseline
+enhancement stages, that is, LIME with NLM followed by S1.
+
+The errors that remain are concentrated in particular documents. With the recommended detector and S1, the ten modern
+documents read at 0.5\% CER and the ten old letters at 11.1\%; by phone, the Nokia photos read at 3.6\% and the
+Samsung photos at 8.0\%. Once the page is rectified, the camera angle no longer makes a difference (5.6\% frontal,
+5.9\% tilted).
+
+\textbf{Tilt and low light in real frames.} On the MIDV-2019 low-light clips with automatic detection, each detector
+being followed by LIME and NLM, the field CER is 78.2\% with fusion, 77.4\% with P2 and 85.1\% with P1. Fusion is 6.8
+points better than P1 (0.7 to 13.4) and on par with P2. With fusion and P2 the CER stays within six points of the
+72.6\% obtained with the true corners, which indicates that in dark frames most of the remaining error stems from the
+quality of the text and not from the geometry. P1 is further off because its detections are less accurate
+(Table~\ref{tab:midv-detect}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{All three artifacts in one image: simulated set, 12 held-out pages ($25^\circ$ tilt, hard shadow, about
+20~lux), automatic detection by fusion unless stated. Mean CER in \% and mean time in seconds. All rows use our adaptations
+in the enhancement stages, except the one marked ``baseline stages''.}
+\label{tab:sim}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Pipeline after rectification & CER & Time \\
+\midrule
+\tablebody{tables/sim_combined.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{All three artifacts (simulated).} No public dataset offers tilt, shadow and low light together with true text
+in a single photo. This case therefore rests on simulated images and is weaker evidence than the rest of this section
+(Table~\ref{tab:sim}). Each stage turns out to be necessary: the CER is 36.6\% without the shadow stage, 32.5\%
+without the low-light stage and 34.0\% without the denoiser. The order matters in the way we expected. Running shadow
+removal before the low-light stage gives 22.2\%, against 5.7\% in our order, and with the true corners the difference
+is 16.0 points (95\% interval 9.7 to 21.8). As on the real photos, the pipeline assembled from the baseline stages
+(4.8\%) is as good as the one with our adaptations (5.7\%).
+
+\subsection{Discussion}
+
+\textbf{Main effects.} The two largest gains come from operations that follow directly from the image models of
+Sec.~\ref{sec:data}: division by the background inverts the multiplicative shadow term, and non-local averaging
+suppresses the noise that the enhancement gain has amplified. Neither is sensitive to its parameters, in the sense
+that the spread among the variants in Tables~\ref{tab:sdqa-shadow} and~\ref{tab:lowlight} is small next to the gap
+between applying the stage and omitting it. Page detection is different in kind, because its output is discrete. An
+inaccurate background estimate degrades the image gradually, whereas a wrong quadrilateral cuts part of the page out
+of the OCR input. We believe this is why pooling candidates from two detectors and three views under one score was
+the only one of our adaptations to improve on its baselines.
+
+\textbf{Strengths and weaknesses of the methods.} \emph{S1} is fast and has a single parameter, but it brightens any
+dark region wider than its window and leaves a trace at very sharp shadow edges. \emph{S2} follows smooth shadows
+equally well and is less sensitive to isolated thick strokes; its tiles cannot follow a sharp edge, however, and our
+implementation is slow. \emph{Sauvola} binarization needs no background model and is nearly as good for OCR, at the
+price of a binary output that discards the gray-level information any later processing might need. Among the
+detectors, \emph{P1} is the fastest and also the most precise when it works, but it fails abruptly once the boundary
+is broken. \emph{P2} tolerates gaps but accepts background lines, and it returns a wrong page in a third of the
+SmartDoc frames. \emph{Fusion} is the most reliable of the three at three times the runtime, and it still requires
+the page boundary to be visible in at least one view. For low light, \emph{CLAHE} is the cheapest enhancer but
+distorts the tone scale, while \emph{LIME} gives a more faithful result; neither is of any use without a denoiser.
+\emph{Gain-aware NLM} is at best equal to uniform NLM, at three times the cost.
+
+\textbf{Negative results.} Two of our three adaptations did not help, and for much the same reason. Each of them
+adapts a parameter to a quantity that turned out to vary little in the data: the text height after rectification in
+one case, the gain within a uniformly dark scene in the other. We report both because the proposal stated them as
+hypotheses, and because the first has a practical consequence, namely that a shadow stage with a fixed window is
+sufficient once the page has been rectified.
+
+\textbf{Limits of the evaluation.} Several caveats apply to these results. Each artifact is measured on a different
+dataset, and the case with all three is simulated. The CER on the Kligler set is based on OCR pseudo-transcripts and
+indicates no more than a ranking. LOL does not contain documents. The low-light OCR result rests on identity cards,
+whose small fields and security patterns are harder than plain pages. We used a single OCR engine, and an engine with
+stronger internal preprocessing would show smaller gains. Finally, the detector was revised after held-out failures
+had been seen, as disclosed in Sec.~\ref{sec:approach}.
+
+% =====================================================================================================================
+\section{Summary and Future Work}
+\label{sec:summary}
+
+We have built and evaluated a classical preprocessing pipeline for OCR on photos of documents, comparing two baselines
+and one adaptation of ours for each of three artifacts on held-out real photos. On pages with tilt and shadow the
+pipeline reduces the CER from 31.7\% to 5.8\%. The shadow stage contributes the most to OCR (48.4\% to 5.7\% on
+shadowed pages), page detection by candidate fusion is clearly more reliable than either baseline (mean Jaccard index
+0.883 against 0.788 and 0.534), and in low light a denoiser after the enhancement is indispensable (SSIM 0.625 to
+0.877). Our text-scale window and our gain-aware denoiser brought no useful gain. Two problems remain open: pages on
+cluttered backgrounds, where every detector fails, and real low-light frames, where the CER stays above 70\%.
+
+The directions for future work follow from these limits. First, the capture set planned in the proposal, with all
+three artifacts and true text in the same photo, should be recorded to replace the simulated case. Second, a learned
+corner detector~\cite{javed2017} could serve as a fourth source of candidates for the fusion score, aimed at
+cluttered backgrounds and at cards held in a hand. Third, blur in low light has to be addressed, either by selecting
+or fusing the sharpest frames of a video or by deblurring, since noise removal alone is evidently not enough. Beyond
+these, we would compare each stage with learned methods~\cite{lin2020,javed2017,wei2018,guo2020} under the same
+protocol, preserve color in the shadow stage and handle pages that contain photographs, and repeat the evaluation
+with a second OCR engine.
+
+% =====================================================================================================================
+\section{Team Member Contributions}
+\label{sec:team}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{17mm}p{50mm}r@{}}
+\toprule
+Member & Main responsibility & Share \\
+\midrule
+Qinghua Sun & Shadow removal (S1, S2, text-scale window); datasets and their splits & 40\,\% \\
+Ziteng Wang & Perspective rectification (P1, P2, candidate fusion); combined pipeline & 20\,\% \\
+Wenqi Ye & Low-light enhancement (CLAHE, LIME, NLM, gain-aware NLM); objective and metrics & 40\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The experiment design, the presentation and this report were joint work of all three members.
+
+% =====================================================================================================================
+\section{Code and Data Availability}
+\label{sec:github}
+
+Everything needed to reproduce this report is available on GitHub:
+
+\smallskip\noindent\href{https://github.com/QinghuaSun1127/ece253-document-ocr-enhancement}{\small\nolinkurl{https://github.com/QinghuaSun1127/}\\\nolinkurl{ece253-document-ocr-enhancement}}\smallskip
+
+\noindent The repository holds the code of all methods and experiments, a script that downloads the five public
+datasets from their original sources and arranges them (the data are not redistributed), the lists of development
+and held-out documents, the generator of the simulated set, the result files, logs and chosen parameters behind every
+number in this report, the slides, and a readme with the commands that regenerate the results.
+
+{\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1.5pt plus 1pt}}
+\bibliographystyle{IEEEbib}
+\bibliography{refs}}
+
+\end{document}

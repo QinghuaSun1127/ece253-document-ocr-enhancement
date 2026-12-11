@@ -29,7 +29,8 @@ lowers the field CER from 79.4% to 72.6%, while the same cards read at 38% in no
 SmartDoc background (desk 5: the page lies on other white sheets, under a cable and pens) every detector
 fails; fusion reaches a Jaccard index of 0.07 there.
 
-The slides, the speaker script and two backup slides (fusion ablation, evaluation protocol) are in `docs/`.
+The final report is `report/report.pdf`. The slides, the speaker script and two backup slides (fusion ablation,
+evaluation protocol) are in `docs/`.
 
 ## Methods
 
@@ -60,6 +61,7 @@ The slides, the speaker script and two backup slides (fusion ablation, evaluatio
 | `results/` | held-out results (JSON, CSV), chosen parameters, run logs, figures |
 | `deck/project/` | slide sources (HTML, CSS) |
 | `docs/` | slides and speaker script |
+| `report/` | final report (`report.pdf`), its LaTeX source, and the scripts that write its tables and charts and check its numbers |
 
 ## Setup
 

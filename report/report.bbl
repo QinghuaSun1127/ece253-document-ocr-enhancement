@@ -1,0 +1,359 @@
+\begin{thebibliography}{10}
+
+\bibitem{smith2007}
+R.~Smith,
+\newblock ``An overview of the {Tesseract} {OCR} engine,''
+\newblock in {\em Proc. Int. Conf. Document Analysis and Recognition (ICDAR)},
+  2007, pp. 629--633.
+
+\bibitem{tessdoc}
+{Tesseract OCR},
+\newblock ``Improving the quality of the output,''
+  \url{https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html},
+\newblock Accessed Dec. 2026.
+
+\bibitem{otsu1979}
+N.~Otsu,
+\newblock ``A threshold selection method from gray-level histograms,''
+\newblock {\em IEEE Trans. Systems, Man, and Cybernetics}, vol. 9, no. 1, pp.
+  62--66, 1979.
+
+\bibitem{sauvola2000}
+J.~Sauvola and M.~Pietik{\"a}inen,
+\newblock ``Adaptive document image binarization,''
+\newblock {\em Pattern Recognition}, vol. 33, no. 2, pp. 225--236, 2000.
+
+\bibitem{gonzalez2018}
+R.~C. Gonzalez and R.~E. Woods,
+\newblock {\em Digital Image Processing},
+\newblock Pearson, 4th edition, 2018.
+
+\bibitem{bako2016}
+S.~Bako, S.~Darabi, E.~Shechtman, J.~Wang, K.~Sunkavalli, and P.~Sen,
+\newblock ``Removing shadows from images of documents,''
+\newblock in {\em Proc. Asian Conf. Computer Vision (ACCV 2016), LNCS}. 2017,
+  pp. 173--183, Springer.
+
+\bibitem{jung2018}
+S.~Jung, M.~A. Hasan, and C.~Kim,
+\newblock ``Water-filling: An efficient algorithm for digitized document shadow
+  removal,''
+\newblock in {\em Proc. Asian Conf. Computer Vision (ACCV 2018), LNCS}. 2019,
+  pp. 398--414, Springer.
+
+\bibitem{kligler2018}
+N.~Kligler, S.~Katz, and A.~Tal,
+\newblock ``Document enhancement using visibility detection,''
+\newblock in {\em Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2018, pp. 2374--2382.
+
+\bibitem{wang2018stcgan}
+J.~Wang, X.~Li, and J.~Yang,
+\newblock ``Stacked conditional generative adversarial networks for jointly
+  learning shadow detection and shadow removal,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2018, pp. 1788--1797.
+
+\bibitem{lin2020}
+Y.-H. Lin, W.-C. Chen, and Y.-Y. Chuang,
+\newblock ``{BEDSR-Net}: A deep shadow removal network from a single document
+  image,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2020, pp. 12902--12911.
+
+\bibitem{zhang2023bg}
+L.~Zhang, Y.~He, Q.~Zhang, Z.~Liu, X.~Zhang, and C.~Xiao,
+\newblock ``Document image shadow removal guided by color-aware background,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2023, pp. 1818--1827.
+
+\bibitem{li2023}
+Z.~Li, X.~Chen, C.-M. Pun, and X.~Cun,
+\newblock ``High-resolution document shadow removal via a large-scale
+  real-world dataset and a frequency-aware shadow erasing net,''
+\newblock in {\em Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2023, pp.
+  12415--12424.
+
+\bibitem{souibgui2022}
+M.~A. Souibgui and Y.~Kessentini,
+\newblock ``{DE-GAN}: A conditional generative adversarial network for document
+  enhancement,''
+\newblock {\em IEEE Trans. Pattern Analysis and Machine Intelligence}, vol. 44,
+  no. 3, pp. 1180--1191, 2022.
+
+\bibitem{zhang2024docres}
+J.~Zhang, D.~Peng, C.~Liu, P.~Zhang, and L.~Jin,
+\newblock ``{DocRes}: A generalist model toward unifying document image
+  restoration tasks,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2024, pp. 15654--15664.
+
+\bibitem{hartley2004}
+R.~Hartley and A.~Zisserman,
+\newblock {\em Multiple View Geometry in Computer Vision},
+\newblock Cambridge University Press, 2nd edition, 2004.
+
+\bibitem{canny1986}
+J.~Canny,
+\newblock ``A computational approach to edge detection,''
+\newblock {\em IEEE Trans. Pattern Analysis and Machine Intelligence}, vol. 8,
+  no. 6, pp. 679--698, 1986.
+
+\bibitem{suzuki1985}
+S.~Suzuki and K.~Abe,
+\newblock ``Topological structural analysis of digitized binary images by
+  border following,''
+\newblock {\em Computer Vision, Graphics, and Image Processing}, vol. 30, no.
+  1, pp. 32--46, 1985.
+
+\bibitem{douglas1973}
+D.~H. Douglas and T.~K. Peucker,
+\newblock ``Algorithms for the reduction of the number of points required to
+  represent a digitized line or its caricature,''
+\newblock {\em Cartographica}, vol. 10, no. 2, pp. 112--122, 1973.
+
+\bibitem{learnopencv2022}
+{LearnOpenCV},
+\newblock ``Automatic document scanner using {OpenCV},''
+  \url{https://learnopencv.com/automatic-document-scanner-using-opencv/}, 2022,
+\newblock Accessed Dec. 2026.
+
+\bibitem{duda1972}
+R.~O. Duda and P.~E. Hart,
+\newblock ``Use of the {Hough} transformation to detect lines and curves in
+  pictures,''
+\newblock {\em Communications of the ACM}, vol. 15, no. 1, pp. 11--15, 1972.
+
+\bibitem{matas2000}
+J.~Matas, C.~Galambos, and J.~Kittler,
+\newblock ``Robust detection of lines using the progressive probabilistic
+  {Hough} transform,''
+\newblock {\em Computer Vision and Image Understanding}, vol. 78, no. 1, pp.
+  119--137, 2000.
+
+\bibitem{opencvhough}
+{OpenCV},
+\newblock ``Hough line transform (tutorial),''
+  \url{https://docs.opencv.org/4.x/d9/db0/tutorial_hough_lines.html},
+\newblock Accessed Dec. 2026.
+
+\bibitem{burie2015}
+J.-C. Burie, J.~Chazalon, M.~Coustaty, S.~Eskenazi, M.~M. Luqman, M.~Mehri,
+  N.~Nayef, J.-M. Ogier, S.~Prum, and M.~Rusi{\~n}ol,
+\newblock ``{ICDAR2015} competition on smartphone document capture and {OCR}
+  ({SmartDoc}),''
+\newblock in {\em Proc. Int. Conf. Document Analysis and Recognition (ICDAR)},
+  2015, pp. 1161--1165.
+
+\bibitem{javed2017}
+K.~Javed and F.~Shafait,
+\newblock ``Real-time document localization in natural images by recursive
+  application of a {CNN},''
+\newblock in {\em Proc. Int. Conf. Document Analysis and Recognition (ICDAR)},
+  2017, pp. 105--110.
+
+\bibitem{zhu2019}
+A.~Zhu, C.~Zhang, Z.~Li, and S.~Xiong,
+\newblock ``Coarse-to-fine document localization in natural scene image with
+  regional attention and recursive corner refinement,''
+\newblock {\em Int. Journal on Document Analysis and Recognition}, vol. 22, no.
+  3, pp. 351--360, 2019.
+
+\bibitem{sheshkus2020}
+A.~Sheshkus, D.~Nikolaev, and V.~L. Arlazarov,
+\newblock ``{HoughEncoder}: Neural network architecture for document image
+  semantic segmentation,''
+\newblock in {\em Proc. IEEE Int. Conf. Image Processing (ICIP)}, 2020, pp.
+  1946--1950.
+
+\bibitem{ma2018}
+K.~Ma, Z.~Shu, X.~Bai, J.~Wang, and D.~Samaras,
+\newblock ``{DocUNet}: Document image unwarping via a stacked {U-Net},''
+\newblock in {\em Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2018, pp. 4700--4709.
+
+\bibitem{das2019}
+S.~Das, K.~Ma, Z.~Shu, D.~Samaras, and R.~Shilkrot,
+\newblock ``{DewarpNet}: Single-image document unwarping with stacked {3D} and
+  {2D} regression networks,''
+\newblock in {\em Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2019, pp.
+  131--140.
+
+\bibitem{li2019doc}
+X.~Li, B.~Zhang, J.~Liao, and P.~V. Sander,
+\newblock ``Document rectification and illumination correction using a
+  patch-based {CNN},''
+\newblock {\em ACM Trans. Graphics}, vol. 38, no. 6, pp. 1--11, 2019.
+
+\bibitem{das2021}
+S.~Das, K.~Y. Singh, J.~Wu, E.~Bas, V.~Mahadevan, R.~Bhotika, and D.~Samaras,
+\newblock ``End-to-end piece-wise unwarping of document images,''
+\newblock in {\em Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2021, pp.
+  4248--4257.
+
+\bibitem{feng2021}
+H.~Feng, Y.~Wang, W.~Zhou, J.~Deng, and H.~Li,
+\newblock ``{DocTr}: Document image transformer for geometric unwarping and
+  illumination correction,''
+\newblock in {\em Proc. ACM Int. Conf. Multimedia}, 2021, pp. 273--281.
+
+\bibitem{feng2022geo}
+H.~Feng, W.~Zhou, J.~Deng, Y.~Wang, and H.~Li,
+\newblock ``Geometric representation learning for document image
+  rectification,''
+\newblock in {\em Proc. European Conf. Computer Vision (ECCV), LNCS}. 2022, pp.
+  475--492, Springer.
+
+\bibitem{pizer1987}
+S.~M. Pizer, E.~P. Amburn, J.~D. Austin, R.~Cromartie, A.~Geselowitz, T.~Greer,
+  B.~ter Haar~Romeny, J.~B. Zimmerman, and K.~Zuiderveld,
+\newblock ``Adaptive histogram equalization and its variations,''
+\newblock {\em Computer Vision, Graphics, and Image Processing}, vol. 39, no.
+  3, pp. 355--368, 1987.
+
+\bibitem{zuiderveld1994}
+K.~Zuiderveld,
+\newblock ``Contrast limited adaptive histogram equalization,''
+\newblock in {\em Graphics Gems IV}, pp. 474--485. Academic Press, 1994.
+
+\bibitem{land1971}
+E.~H. Land and J.~J. McCann,
+\newblock ``Lightness and retinex theory,''
+\newblock {\em Journal of the Optical Society of America}, vol. 61, no. 1, pp.
+  1--11, 1971.
+
+\bibitem{jobson1997}
+D.~J. Jobson, Z.~Rahman, and G.~A. Woodell,
+\newblock ``A multiscale retinex for bridging the gap between color images and
+  the human observation of scenes,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 6, no. 7, pp. 965--976,
+  1997.
+
+\bibitem{guo2017}
+X.~Guo, Y.~Li, and H.~Ling,
+\newblock ``{LIME}: Low-light image enhancement via illumination map
+  estimation,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 26, no. 2, pp. 982--993,
+  2017.
+
+\bibitem{buades2005}
+A.~Buades, B.~Coll, and J.-M. Morel,
+\newblock ``A non-local algorithm for image denoising,''
+\newblock in {\em Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2005, vol.~2, pp. 60--65.
+
+\bibitem{dabov2007}
+K.~Dabov, A.~Foi, V.~Katkovnik, and K.~Egiazarian,
+\newblock ``Image denoising by sparse {3-D} transform-domain collaborative
+  filtering,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 16, no. 8, pp. 2080--2095,
+  2007.
+
+\bibitem{foi2008}
+A.~Foi, M.~Trimeche, V.~Katkovnik, and K.~Egiazarian,
+\newblock ``Practical {Poissonian-Gaussian} noise modeling and fitting for
+  single-image raw-data,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 17, no. 10, pp. 1737--1754,
+  2008.
+
+\bibitem{lore2017}
+K.~G. Lore, A.~Akintayo, and S.~Sarkar,
+\newblock ``{LLNet}: A deep autoencoder approach to natural low-light image
+  enhancement,''
+\newblock {\em Pattern Recognition}, vol. 61, pp. 650--662, 2017.
+
+\bibitem{wei2018}
+C.~Wei, W.~Wang, W.~Yang, and J.~Liu,
+\newblock ``Deep {Retinex} decomposition for low-light enhancement,''
+\newblock in {\em Proc. British Machine Vision Conf. (BMVC)}, 2018.
+
+\bibitem{zhang2019kind}
+Y.~Zhang, J.~Zhang, and X.~Guo,
+\newblock ``Kindling the darkness: A practical low-light image enhancer,''
+\newblock in {\em Proc. ACM Int. Conf. Multimedia}, 2019, pp. 1632--1640.
+
+\bibitem{cai2023}
+Y.~Cai, H.~Bian, J.~Lin, H.~Wang, R.~Timofte, and Y.~Zhang,
+\newblock ``Retinexformer: One-stage {Retinex}-based transformer for low-light
+  image enhancement,''
+\newblock in {\em Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2023, pp.
+  12470--12479.
+
+\bibitem{chen2018}
+C.~Chen, Q.~Chen, J.~Xu, and V.~Koltun,
+\newblock ``Learning to see in the dark,''
+\newblock in {\em Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2018, pp. 3291--3300.
+
+\bibitem{guo2020}
+C.~Guo, C.~Li, J.~Guo, C.~C. Loy, J.~Hou, S.~Kwong, and R.~Cong,
+\newblock ``Zero-reference deep curve estimation for low-light image
+  enhancement,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2020, pp. 1777--1786.
+
+\bibitem{jiang2021}
+Y.~Jiang, X.~Gong, D.~Liu, Y.~Cheng, C.~Fang, X.~Shen, J.~Yang, P.~Zhou, and
+  Z.~Wang,
+\newblock ``{EnlightenGAN}: Deep light enhancement without paired
+  supervision,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 30, pp. 2340--2349, 2021.
+
+\bibitem{ma2022sci}
+L.~Ma, T.~Ma, R.~Liu, X.~Fan, and Z.~Luo,
+\newblock ``Toward fast, flexible, and robust low-light image enhancement,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2022, pp. 5627--5636.
+
+\bibitem{zhang2017}
+K.~Zhang, W.~Zuo, Y.~Chen, D.~Meng, and L.~Zhang,
+\newblock ``Beyond a {Gaussian} denoiser: Residual learning of deep {CNN} for
+  image denoising,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 26, no. 7, pp. 3142--3155,
+  2017.
+
+\bibitem{zamir2022}
+S.~W. Zamir, A.~Arora, S.~Khan, M.~Hayat, F.~S. Khan, and M.-H. Yang,
+\newblock ``Restormer: Efficient transformer for high-resolution image
+  restoration,''
+\newblock in {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2022, pp. 5718--5729.
+
+\bibitem{donoho1994}
+D.~L. Donoho and I.~M. Johnstone,
+\newblock ``Ideal spatial adaptation by wavelet shrinkage,''
+\newblock {\em Biometrika}, vol. 81, no. 3, pp. 425--455, 1994.
+
+\bibitem{nayef2015}
+N.~Nayef, M.~M. Luqman, S.~Prum, S.~Eskenazi, J.~Chazalon, and J.-M. Ogier,
+\newblock ``{SmartDoc-QA}: A dataset for quality assessment of smartphone
+  captured document images -- single and multiple distortions,''
+\newblock in {\em Proc. Int. Conf. Document Analysis and Recognition (ICDAR)},
+  2015, pp. 1231--1235.
+
+\bibitem{bulatov2020}
+K.~Bulatov, D.~Matalov, and V.~V. Arlazarov,
+\newblock ``{MIDV-2019}: Challenges of the modern mobile-based document
+  {OCR},''
+\newblock in {\em Proc. Int. Conf. Machine Vision (ICMV 2019), SPIE vol.
+  11433}, 2020.
+
+\bibitem{levenshtein1966}
+V.~I. Levenshtein,
+\newblock ``Binary codes capable of correcting deletions, insertions, and
+  reversals,''
+\newblock {\em Soviet Physics Doklady}, vol. 10, no. 8, pp. 707--710, 1966.
+
+\bibitem{wang2004}
+Z.~Wang, A.~C. Bovik, H.~R. Sheikh, and E.~P. Simoncelli,
+\newblock ``Image quality assessment: From error visibility to structural
+  similarity,''
+\newblock {\em IEEE Trans. Image Processing}, vol. 13, no. 4, pp. 600--612,
+  2004.
+
+\bibitem{efron1993}
+B.~Efron and R.~J. Tibshirani,
+\newblock {\em An Introduction to the Bootstrap},
+\newblock Chapman \& Hall, 1993.
+
+\end{thebibliography}
